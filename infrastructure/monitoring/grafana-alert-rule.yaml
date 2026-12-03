@@ -32,9 +32,11 @@ data:
                   # by the raw log line would create one series per line (the
                   # line contains a timestamp), which can blow past Loki's
                   # max_query_series during a brute-force attempt.
-                  # The 10m window keeps a single failed login visible long
-                  # enough to satisfy the `for: 1m` below.
-                  expr: 'sum by (ip, username) (count_over_time({namespace="vaultwarden"} |= "Username or password is incorrect" | regexp "IP: (?P<ip>[0-9a-fA-F:.]+)\\. Username: (?P<username>.*?)\\.?$" [10m]))'
+                  # The window must be wider than the 1m evaluation interval,
+                  # otherwise a single log line can fall between evaluations.
+                  # 2m guarantees at least one match without keeping the alert
+                  # firing for minutes after the attempt.
+                  expr: 'sum by (ip, username) (count_over_time({namespace="vaultwarden"} |= "Username or password is incorrect" | regexp "IP: (?P<ip>[0-9a-fA-F:.]+)\\. Username: (?P<username>.*?)\\.?$" [2m]))'
                   intervalMs: 1000
                   maxDataPoints: 43200
                   queryType: instant
@@ -78,5 +80,5 @@ data:
             # results as healthy instead.
             noDataState: OK
             execErrState: Alerting
-            for: 1m
+            for: 0s
             isPaused: false
