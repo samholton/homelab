@@ -28,7 +28,13 @@ data:
                     type: loki
                     uid: loki
                   editorMode: code
-                  expr: 'sum(count_over_time({namespace="vaultwarden"} |= "Username or password is incorrect" | regexp "(?P<log>.+)" [2m])) by (log)'
+                  # Extract the username and IP into their own labels. Grouping
+                  # by the raw log line would create one series per line (the
+                  # line contains a timestamp), which can blow past Loki's
+                  # max_query_series during a brute-force attempt.
+                  # The 10m window keeps a single failed login visible long
+                  # enough to satisfy the `for: 1m` below.
+                  expr: 'sum by (ip, username) (count_over_time({namespace="vaultwarden"} |= "Username or password is incorrect" | regexp "IP: (?P<ip>[0-9a-fA-F:.]+)\\. Username: (?P<username>.*?)\\.?$" [10m]))'
                   intervalMs: 1000
                   maxDataPoints: 43200
                   queryType: instant
@@ -66,8 +72,11 @@ data:
               team: security
             annotations:
               summary: "Failed Vaultwarden login attempt"
-              description: "Log line: {{ $labels.log }}"
-            noDataState: NoData
+              description: 'Failed login for user "{{ $labels.username }}" from IP {{ $labels.ip }}'
+            # "NoData" here means every evaluation with no failed logins
+            # produces a DatasourceNoData alert (and an email). Treat empty
+            # results as healthy instead.
+            noDataState: OK
             execErrState: Alerting
             for: 1m
             isPaused: false
