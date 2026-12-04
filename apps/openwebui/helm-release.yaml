@@ -1,0 +1,175 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: openwebui
+  namespace: openwebui
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: open-webui
+      version: 18.5.0
+      sourceRef:
+        kind: HelmRepository
+        name: open-webui
+        namespace: flux-system
+      interval: 1h
+  values:
+    fullnameOverride: openwebui
+    replicaCount: 1
+
+    image:
+      repository: ghcr.io/open-webui/open-webui
+      pullPolicy: IfNotPresent
+
+    ollama:
+      enabled: false
+    pipelines:
+      enabled: false
+    tika:
+      enabled: false
+    terminals:
+      enabled: false
+
+    websocket:
+      enabled: true
+      manager: ""
+      redis:
+        enabled: false
+
+    service:
+      type: ClusterIP
+      port: 80
+      containerPort: 8080
+
+    route:
+      enabled: true
+      hostnames:
+        - ai.samholton.com
+      parentRefs:
+        - name: traefik-internal
+          namespace: traefik
+
+    ingress:
+      enabled: false
+
+    persistence:
+      enabled: true
+      provider: local
+      existingClaim: openwebui-data
+
+    enableOpenaiApi: true
+    openaiBaseApiUrl: https://opencode.ai/inference/go/openai/v1
+    openaiApiKeyExistingSecret: openwebui-secret
+    openaiApiKeyExistingSecretKey: OPENAI_API_KEY
+
+    sso:
+      enabled: true
+      enableSignup: true
+      enableRoleManagement: true
+      enableGroupManagement: true
+      oidc:
+        enabled: true
+        clientExistingSecret: openwebui-secret
+        clientIdExistingSecretKey: OAUTH_CLIENT_ID
+        clientExistingSecretKey: OAUTH_CLIENT_SECRET
+        providerUrl: https://authentik.samholton.com/application/o/open-webui/.well-known/openid-configuration
+        providerName: Holton Cloud Auth
+        scopes: openid email profile
+      roleManagement:
+        rolesClaim: groups
+        allowedRoles: open-webui-users
+        adminRoles: open-webui-admins
+      groupManagement:
+        groupsClaim: groups
+
+    extraEnvVars:
+      - name: WEBUI_URL
+        value: https://ai.samholton.com
+      - name: OPENID_REDIRECT_URI
+        value: https://ai.samholton.com/oauth/oidc/callback
+      - name: ENABLE_LOGIN_FORM
+        value: "false"
+      - name: ENABLE_SIGNUP
+        value: "false"
+      - name: DEFAULT_USER_ROLE
+        value: user
+      - name: OAUTH_AUTO_REDIRECT
+        value: "true"
+      - name: OAUTH_TOKEN_ENDPOINT_AUTH_METHOD
+        value: client_secret_basic
+      - name: ENABLE_OAUTH_PERSISTENT_CONFIG
+        value: "false"
+      - name: ENABLE_OAUTH_GROUP_CREATION
+        value: "true"
+      # Open WebUI has no allowed-groups list. This blocks every claim group
+      # except names starting with open-webui-, so only those are created/synced.
+      - name: OAUTH_BLOCKED_GROUPS
+        value: '["^(?!open-webui-).*$"]'
+      - name: DEFAULT_MODELS
+        value: deepseek-v4.1-flash
+      - name: DATABASE_TYPE
+        value: postgresql
+      - name: DATABASE_HOST
+        value: openwebui-pg-rw
+      - name: DATABASE_PORT
+        value: "5432"
+      - name: DATABASE_NAME
+        value: openwebui
+      - name: DATABASE_USER
+        valueFrom:
+          secretKeyRef:
+            name: openwebui-db-secret
+            key: username
+      - name: DATABASE_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            name: openwebui-db-secret
+            key: password
+      - name: WEBUI_SECRET_KEY
+        valueFrom:
+          secretKeyRef:
+            name: openwebui-secret
+            key: WEBUI_SECRET_KEY
+      - name: RAG_EMBEDDING_ENGINE
+        value: openai
+      - name: RAG_EMBEDDING_MODEL
+        value: text-embedding-3-small
+      - name: RAG_EMBEDDING_BATCH_SIZE
+        value: "16"
+      - name: RAG_OPENAI_API_BASE_URL
+        value: https://opencode.ai/inference/go/openai/v1
+      - name: RAG_OPENAI_API_KEY
+        valueFrom:
+          secretKeyRef:
+            name: openwebui-secret
+            key: OPENAI_API_KEY
+      # OpenCode Go rejects chat requests without a session identifier.
+      - name: OPENAI_API_CONFIGS
+        value: '{"0":{"headers":{"x-opencode-session":"{{ "{{USER_ID}}-{{CHAT_ID}}" }}","User-Agent":"open-webui"}}}'
+
+    resources:
+      requests:
+        cpu: 100m
+        memory: 512Mi
+      limits:
+        memory: 4Gi
+
+    startupProbe:
+      httpGet:
+        path: /health
+        port: http
+      failureThreshold: 30
+      periodSeconds: 5
+    livenessProbe:
+      httpGet:
+        path: /health
+        port: http
+      failureThreshold: 5
+      periodSeconds: 10
+    readinessProbe:
+      httpGet:
+        path: /health/db
+        port: http
+      failureThreshold: 5
+      periodSeconds: 10
