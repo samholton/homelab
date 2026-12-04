@@ -24,5 +24,19 @@ spec:
       reclaimPolicy: Delete
       dataEngine: v1
       disableRevisionCounter: "true"
+    # -- Longhorn UI via Gateway API, protected by the Authentik forwardAuth Middleware
+    httproute:
+      enabled: true
+      parentRefs:
+        - name: traefik-internal
+          namespace: traefik
+      hostnames:
+        - longhorn.samholton.com
+      filters:
+        - type: ExtensionRef
+          extensionRef:
+            name: longhorn-authentik
+            kind: Middleware
+            group: traefik.io
     ingress:
       enabled: false
