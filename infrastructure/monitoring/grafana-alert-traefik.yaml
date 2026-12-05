@@ -28,7 +28,7 @@ data:
                     type: prometheus
                     uid: prometheus
                   editorMode: code
-                  expr: 'up{job=~"traefik-(external|internal)"} == 0'
+                  expr: 'up{namespace="traefik",job=~"traefik-(external|internal)-metrics"} == 0'
                   instant: true
                   intervalMs: 1000
                   maxDataPoints: 43200
