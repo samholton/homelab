@@ -43,19 +43,3 @@ spec:
           - backendRefs:
               - identifier: main
                 port: http
-    ingress:
-      main:
-        className: nginx-external
-        annotations:
-          cert-manager.io/cluster-issuer: "letsencrypt-prod"
-        hosts:
-          - host: &host memos.samholton.com
-            paths:
-              - path: /
-                service:
-                  identifier: main
-                  port: http
-        tls:
-          - hosts:
-              - *host
-            secretName: memos-tls

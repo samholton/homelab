@@ -43,22 +43,6 @@ spec:
           - backendRefs:
               - identifier: plex
                 port: pms
-    ingress:
-      plex:
-        className: nginx-external
-        annotations:
-          cert-manager.io/cluster-issuer: "letsencrypt-prod"
-        hosts:
-          - host: &host plex.samholton.com
-            paths:
-              - path: /
-                service:
-                  identifier: plex
-                  port: pms
-        tls:
-          - hosts:
-              - *host
-            secretName: plex-tls
     persistence:
       media:
         existingClaim: media-library
