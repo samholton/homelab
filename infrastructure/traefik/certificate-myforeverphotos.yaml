@@ -1,0 +1,14 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: myforeverphotos
+  namespace: traefik
+spec:
+  secretName: myforeverphotos-tls
+  issuerRef:
+    name: letsencrypt-prod-cloudflare
+    kind: ClusterIssuer
+  commonName: myforeverphotos.com
+  dnsNames:
+    - myforeverphotos.com
+    - '*.myforeverphotos.com'
