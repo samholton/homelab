@@ -22,21 +22,26 @@ spec:
     wordpressLastName: Holton
     wordpressBlogName: Coffee + Kids
     wordpressConfigureCache: true
+    # Keep generated URLs on the internal hostname after dropping coffeepluskids.com.
+    # Existing content URLs are rewritten once with `wp search-replace`.
+    wordpressExtraConfigContent: |
+      define('WP_HOME', 'https://coffeepluskids.samholton.com');
+      define('WP_SITEURL', 'https://coffeepluskids.samholton.com');
     service:
       type: ClusterIP
     updateStrategy:
       type: Recreate
-    ingress:
+    httpRoute:
       enabled: true
-      ingressClassName: "nginx-external"
-      hostname: coffeepluskids.com
-      path: /
-      annotations:
-        cert-manager.io/cluster-issuer: letsencrypt-prod
-        nginx.ingress.kubernetes.io/proxy-body-size: 5G
-        nginx.ingress.kubernetes.io/from-to-www-redirect: "true"
-      tls: true
-      tlsWwwPrefix: true
+      parentRefs:
+        - name: traefik-internal
+          namespace: traefik
+      hostnames:
+        - coffeepluskids.samholton.com
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
     persistence:
       enabled: true
       storageClass: "longhorn"
