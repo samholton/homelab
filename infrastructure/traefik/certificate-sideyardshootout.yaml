@@ -6,7 +6,7 @@ metadata:
 spec:
   secretName: sideyardshootout-tls
   issuerRef:
-    name: letsencrypt-prod
+    name: letsencrypt-prod-cloudflare
     kind: ClusterIssuer
   commonName: sideyardshootout.com
   dnsNames:
