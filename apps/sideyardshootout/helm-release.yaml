@@ -45,17 +45,6 @@ spec:
             group: traefik.io
             kind: Middleware
             name: sideyardshootout-www-redirect
-    ingress:
-      enabled: true
-      ingressClassName: "nginx-external"
-      hostname: sideyardshootout.com
-      path: /
-      annotations:
-        cert-manager.io/cluster-issuer: letsencrypt-prod
-        nginx.ingress.kubernetes.io/proxy-body-size: 5G
-        nginx.ingress.kubernetes.io/from-to-www-redirect: "true"
-      tls: true
-      tlsWwwPrefix: true
     persistence:
       enabled: true
       storageClass: "longhorn"

@@ -75,23 +75,6 @@ spec:
           - backendRefs:
               - identifier: http
                 port: http
-    ingress:
-      main:
-        className: nginx-external
-        annotations:
-          cert-manager.io/cluster-issuer: "letsencrypt-prod"
-          nginx.ingress.kubernetes.io/proxy-body-size: 1G
-        hosts:
-          - host: &host password.samholton.com
-            paths:
-              - path: /
-                service:
-                  identifier: http
-                  port: http
-        tls:
-          - hosts:
-              - *host
-            secretName: vaultwarden-tls
     persistence:
       storage:
         existingClaim: vaultwarden-storage

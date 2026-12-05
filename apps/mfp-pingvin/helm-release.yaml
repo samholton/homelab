@@ -41,23 +41,6 @@ spec:
           - backendRefs:
               - identifier: main
                 port: http
-    ingress:
-      main:
-        className: nginx-external
-        annotations:
-          cert-manager.io/cluster-issuer: letsencrypt-prod
-          nginx.ingress.kubernetes.io/proxy-body-size: "0"
-        hosts:
-          - host: downloads.myforeverphotos.com
-            paths:
-              - path: /
-                service:
-                  identifier: main
-                  port: http
-        tls:
-          - hosts:
-              - downloads.myforeverphotos.com
-            secretName: pingvin-tls
     persistence:
       data:
         existingClaim: pingvin-data

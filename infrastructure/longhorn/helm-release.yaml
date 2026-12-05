@@ -38,5 +38,3 @@ spec:
             name: longhorn-authentik
             kind: Middleware
             group: traefik.io
-    ingress:
-      enabled: false

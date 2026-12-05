@@ -50,9 +50,6 @@ spec:
         - name: traefik-internal
           namespace: traefik
 
-    ingress:
-      enabled: false
-
     persistence:
       enabled: true
       provider: local

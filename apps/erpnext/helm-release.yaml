@@ -18,27 +18,13 @@ spec:
     persistence:
       worker:
         storageClass: longhorn
-    ingress:
-      className: "nginx-external"
-      enabled: true
-      annotations:
-        cert-manager.io/cluster-issuer: letsencrypt-prod
-      hosts:
-      - host: &host erp.samholton.com
-        paths:
-        - path: /
-          pathType: ImplementationSpecific
-      tls:
-      - secretName: erpnext-tls
-        hosts:
-          - *host
     nginx:
       environment:
         upstreamRealIPAddress: "10.244.0.0/16"
     jobs:
       migrate:
         enabled: true
-        siteName: *host
+        siteName: erp.samholton.com
     mariadb-sts:
       enabled: true
       persistence:

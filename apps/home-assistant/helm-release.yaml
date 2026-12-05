@@ -48,22 +48,6 @@ spec:
           - backendRefs:
               - identifier: main
                 port: http
-    ingress:
-      main:
-        className: nginx-external
-        annotations:
-          cert-manager.io/cluster-issuer: "letsencrypt-prod"
-        hosts:
-          - host: &host homeassistant.samholton.com
-            paths:
-              - path: /
-                service:
-                  identifier: main
-                  port: http
-        tls:
-          - hosts:
-              - *host
-            secretName: home-assistant-tls
     persistence:
       data:
         existingClaim: home-assistant-storage

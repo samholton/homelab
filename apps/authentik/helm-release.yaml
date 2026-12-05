@@ -46,17 +46,6 @@ spec:
             - path:
                 type: PathPrefix
                 value: /
-      ingress:
-        enabled: true
-        tls:
-          - hosts:
-            - &host authentik.samholton.com
-            secretName: authentik-tls
-        hosts:
-          - *host
-        ingressClassName: nginx-external
-        annotations:
-          cert-manager.io/cluster-issuer: letsencrypt-prod
     redis:
       enabled: true
       master:
