@@ -49,6 +49,19 @@ spec:
       tolerations:
         - key: node-role.kubernetes.io/control-plane
           effect: NoSchedule
+    podDisruptionBudget:
+      enabled: true
+      minAvailable: 1
+    affinity:
+      podAntiAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/name: traefik
+                  app.kubernetes.io/instance: traefik-internal-traefik
+              topologyKey: kubernetes.io/hostname
     providers:
       kubernetesIngress:
         enabled: true
@@ -73,11 +86,23 @@ spec:
       websecure:
         port: 8443
         exposedPort: 443
+        transport:
+          respondingTimeouts:
+            readTimeout: 600s
+            idleTimeout: 600s
     log:
-      level: ERROR
+      level: INFO
+      format: json
+    accessLog:
+      enabled: true
+      format: json
+      bufferingSize: 100
     metrics:
       prometheus:
-        enabled: true
+        service:
+          enabled: true
+        serviceMonitor:
+          enabled: true
     service:
       annotations:
         kube-vip.io/loadbalancerIPs: 192.168.100.18
