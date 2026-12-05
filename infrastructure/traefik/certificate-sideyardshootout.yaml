@@ -1,0 +1,14 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: sideyardshootout
+  namespace: traefik
+spec:
+  secretName: sideyardshootout-tls
+  issuerRef:
+    name: letsencrypt-prod-cloudflare
+    kind: ClusterIssuer
+  commonName: sideyardshootout.com
+  dnsNames:
+    - sideyardshootout.com
+    - www.sideyardshootout.com
