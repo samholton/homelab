@@ -32,6 +32,17 @@ spec:
         ports:
           http:
             port: 5230
+    route:
+      main:
+        hostnames:
+          - memos.samholton.com
+        parentRefs:
+          - name: traefik-external
+            namespace: traefik
+        rules:
+          - backendRefs:
+              - identifier: main
+                port: http
     ingress:
       main:
         className: nginx-external

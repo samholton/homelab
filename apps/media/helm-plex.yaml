@@ -32,6 +32,17 @@ spec:
           pms:
             port: 32400
             protocol: TCP
+    route:
+      plex:
+        hostnames:
+          - plex.samholton.com
+        parentRefs:
+          - name: traefik-external
+            namespace: traefik
+        rules:
+          - backendRefs:
+              - identifier: plex
+                port: pms
     ingress:
       plex:
         className: nginx-external

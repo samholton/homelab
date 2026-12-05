@@ -37,6 +37,17 @@ spec:
         ports:
           http:
             port: 8123
+    route:
+      main:
+        hostnames:
+          - homeassistant.samholton.com
+        parentRefs:
+          - name: traefik-external
+            namespace: traefik
+        rules:
+          - backendRefs:
+              - identifier: main
+                port: http
     ingress:
       main:
         className: nginx-external

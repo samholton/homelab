@@ -64,6 +64,17 @@ spec:
         ports:
           http:
             port: 80
+    route:
+      main:
+        hostnames:
+          - password.samholton.com
+        parentRefs:
+          - name: traefik-external
+            namespace: traefik
+        rules:
+          - backendRefs:
+              - identifier: http
+                port: http
     ingress:
       main:
         className: nginx-external

@@ -34,6 +34,18 @@ spec:
       error_reporting:
         enabled: false
     server:
+      route:
+        main:
+          enabled: true
+          parentRefs:
+            - name: traefik-external
+              namespace: traefik
+          hostnames:
+            - authentik.samholton.com
+          matches:
+            - path:
+                type: PathPrefix
+                value: /
       ingress:
         enabled: true
         tls:

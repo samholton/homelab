@@ -27,6 +27,24 @@ spec:
       type: ClusterIP
     updateStrategy:
       type: Recreate
+    httpRoute:
+      enabled: true
+      parentRefs:
+        - name: traefik-external
+          namespace: traefik
+      hostnames:
+        - sideyardshootout.com
+        - www.sideyardshootout.com
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
+      filters:
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: sideyardshootout-www-redirect
     ingress:
       enabled: true
       ingressClassName: "nginx-external"

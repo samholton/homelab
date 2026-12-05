@@ -20,7 +20,7 @@ spec:
     httpRoute:
       enabled: true
       parentRefs:
-        - name: traefik-internal
+        - name: traefik-external
           namespace: traefik
       hostnames:
         - nextcloud.samholton.com
