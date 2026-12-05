@@ -17,6 +17,16 @@ spec:
   values:
     replicaCount: 1
 
+    httpRoute:
+      enabled: true
+      parentRefs:
+        - name: traefik-internal
+          namespace: traefik
+      hostnames:
+        - nextcloud.samholton.com
+      wellKnown:
+        enabled: true
+
     ingress:
       enabled: true
       className: nginx-external
