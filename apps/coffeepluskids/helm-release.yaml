@@ -22,11 +22,11 @@ spec:
     wordpressLastName: Holton
     wordpressBlogName: Coffee + Kids
     wordpressConfigureCache: true
-    # Keep generated URLs on the internal hostname after dropping coffeepluskids.com.
+    # Keep generated URLs on the new hostname after moving off coffeepluskids.com.
     # Existing content URLs are rewritten once with `wp search-replace`.
     wordpressExtraConfigContent: |
-      define('WP_HOME', 'https://coffeepluskids.samholton.com');
-      define('WP_SITEURL', 'https://coffeepluskids.samholton.com');
+      define('WP_HOME', 'https://coffeepluskids.holtonhub.com');
+      define('WP_SITEURL', 'https://coffeepluskids.holtonhub.com');
     service:
       type: ClusterIP
     updateStrategy:
@@ -34,10 +34,10 @@ spec:
     httpRoute:
       enabled: true
       parentRefs:
-        - name: traefik-internal
+        - name: traefik-external
           namespace: traefik
       hostnames:
-        - coffeepluskids.samholton.com
+        - coffeepluskids.holtonhub.com
       matches:
         - path:
             type: PathPrefix

@@ -63,7 +63,7 @@ spec:
         hostnames:
           - mealie.samholton.com
         parentRefs:
-          - name: traefik-internal
+          - name: traefik-external
             namespace: traefik
         rules:
           - backendRefs:

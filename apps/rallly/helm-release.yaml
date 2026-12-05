@@ -32,6 +32,17 @@ spec:
         ports:
           http:
             port: 3000
+    route:
+      main:
+        hostnames:
+          - plan.samholton.com
+        parentRefs:
+          - name: traefik-external
+            namespace: traefik
+        rules:
+          - backendRefs:
+              - identifier: main
+                port: http
     ingress:
       main:
         className: nginx-external

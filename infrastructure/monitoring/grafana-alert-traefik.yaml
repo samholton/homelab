@@ -1,0 +1,189 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-alert-traefik
+  namespace: monitoring
+  labels:
+    grafana_alert: "1"
+data:
+  rules.yaml: |
+    apiVersion: 1
+    groups:
+      - orgId: 1
+        name: traefik
+        folder: Infrastructure
+        interval: 1m
+        rules:
+          - uid: 2f2f7f3a-5c4b-4c1e-9a5d-6b7c8d9e0f1a
+            title: Traefik gateway down
+            condition: C
+            data:
+              - refId: A
+                datasourceUid: prometheus
+                relativeTimeRange:
+                  from: 300
+                  to: 0
+                model:
+                  datasource:
+                    type: prometheus
+                    uid: prometheus
+                  editorMode: code
+                  expr: 'up{job=~"traefik-(external|internal)"} == 0'
+                  instant: true
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  queryType: instant
+                  refId: A
+              - refId: C
+                datasourceUid: __expr__
+                relativeTimeRange:
+                  from: 300
+                  to: 0
+                model:
+                  conditions:
+                    - evaluator:
+                        params:
+                          - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                          - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                  datasource:
+                    type: __expr__
+                    uid: __expr__
+                  expression: A
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  refId: C
+                  type: threshold
+            labels:
+              severity: critical
+            annotations:
+              summary: "Traefik gateway {{ $labels.job }} is down"
+              description: "Traefik gateway {{ $labels.job }} has been down for more than 5 minutes."
+            noDataState: Alerting
+            execErrState: Alerting
+            for: 5m
+            isPaused: false
+
+          - uid: 8c1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f
+            title: Certificate not ready
+            condition: C
+            data:
+              - refId: A
+                datasourceUid: prometheus
+                relativeTimeRange:
+                  from: 900
+                  to: 0
+                model:
+                  datasource:
+                    type: prometheus
+                    uid: prometheus
+                  editorMode: code
+                  expr: 'certmanager_certificate_ready_status{condition="True"} == 0'
+                  instant: true
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  queryType: instant
+                  refId: A
+              - refId: C
+                datasourceUid: __expr__
+                relativeTimeRange:
+                  from: 900
+                  to: 0
+                model:
+                  conditions:
+                    - evaluator:
+                        params:
+                          - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                          - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                  datasource:
+                    type: __expr__
+                    uid: __expr__
+                  expression: A
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  refId: C
+                  type: threshold
+            labels:
+              severity: critical
+            annotations:
+              summary: "Certificate {{ $labels.namespace }}/{{ $labels.name }} is not ready"
+              description: "cert-manager reports the certificate as not Ready."
+            noDataState: Alerting
+            execErrState: Alerting
+            for: 15m
+            isPaused: false
+
+          - uid: 3a4b5c6d-7e8f-9012-3456-7890abcdef01
+            title: Certificate expiring soon
+            condition: C
+            data:
+              - refId: A
+                datasourceUid: prometheus
+                relativeTimeRange:
+                  from: 3600
+                  to: 0
+                model:
+                  datasource:
+                    type: prometheus
+                    uid: prometheus
+                  editorMode: code
+                  expr: 'certmanager_certificate_expiration_time_seconds - time() < 14 * 24 * 3600'
+                  instant: true
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  queryType: instant
+                  refId: A
+              - refId: C
+                datasourceUid: __expr__
+                relativeTimeRange:
+                  from: 3600
+                  to: 0
+                model:
+                  conditions:
+                    - evaluator:
+                        params:
+                          - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                          - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                  datasource:
+                    type: __expr__
+                    uid: __expr__
+                  expression: A
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  refId: C
+                  type: threshold
+            labels:
+              severity: warning
+            annotations:
+              summary: "Certificate {{ $labels.namespace }}/{{ $labels.name }} expires soon"
+              description: "The certificate expires in less than 14 days."
+            noDataState: OK
+            execErrState: Alerting
+            for: 1h
+            isPaused: false

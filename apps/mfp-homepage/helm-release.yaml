@@ -30,6 +30,18 @@ spec:
         ports:
           http:
             port: 80
+    route:
+      main:
+        hostnames:
+          - myforeverphotos.com
+          - www.myforeverphotos.com
+        parentRefs:
+          - name: traefik-external
+            namespace: traefik
+        rules:
+          - backendRefs:
+              - identifier: main
+                port: http
     ingress:
       main:
         className: nginx-external

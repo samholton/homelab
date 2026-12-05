@@ -1,0 +1,10 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: sideyardshootout-www-redirect
+  namespace: sideyardshootout
+spec:
+  redirectRegex:
+    regex: '^https?://www\.sideyardshootout\.com/(.*)'
+    replacement: 'https://sideyardshootout.com/$1'
+    permanent: true
