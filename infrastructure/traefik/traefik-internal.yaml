@@ -99,6 +99,7 @@ spec:
       bufferingSize: 100
     metrics:
       prometheus:
+        disableAPICheck: true
         service:
           enabled: true
         serviceMonitor:
