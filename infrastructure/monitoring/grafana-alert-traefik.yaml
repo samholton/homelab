@@ -28,7 +28,7 @@ data:
                     type: prometheus
                     uid: prometheus
                   editorMode: code
-                  expr: 'up{namespace="traefik",job=~"traefik-(external|internal)-metrics"} == 0'
+                  expr: 'up{namespace="traefik",job=~"traefik-(external|internal)-metrics"}'
                   instant: true
                   intervalMs: 1000
                   maxDataPoints: 43200
@@ -43,8 +43,8 @@ data:
                   conditions:
                     - evaluator:
                         params:
-                          - 0
-                        type: gt
+                          - 1
+                        type: lt
                       operator:
                         type: and
                       query:
@@ -86,7 +86,7 @@ data:
                     type: prometheus
                     uid: prometheus
                   editorMode: code
-                  expr: 'certmanager_certificate_ready_status{condition="True"} == 0'
+                  expr: 'certmanager_certificate_ready_status{condition="True"}'
                   instant: true
                   intervalMs: 1000
                   maxDataPoints: 43200
@@ -101,8 +101,8 @@ data:
                   conditions:
                     - evaluator:
                         params:
-                          - 0
-                        type: gt
+                          - 1
+                        type: lt
                       operator:
                         type: and
                       query:
@@ -144,7 +144,7 @@ data:
                     type: prometheus
                     uid: prometheus
                   editorMode: code
-                  expr: 'certmanager_certificate_expiration_time_seconds - time() < 14 * 24 * 3600'
+                  expr: 'certmanager_certificate_expiration_time_seconds - time()'
                   instant: true
                   intervalMs: 1000
                   maxDataPoints: 43200
@@ -159,8 +159,8 @@ data:
                   conditions:
                     - evaluator:
                         params:
-                          - 0
-                        type: gt
+                          - 1209600
+                        type: lt
                       operator:
                         type: and
                       query:
