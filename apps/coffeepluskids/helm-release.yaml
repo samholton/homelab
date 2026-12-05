@@ -36,7 +36,6 @@ spec:
       parentRefs:
         - name: traefik-internal
           namespace: traefik
-          sectionName: https
       hostnames:
         - coffeepluskids.samholton.com
       matches:
