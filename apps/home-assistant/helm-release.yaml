@@ -49,7 +49,25 @@ spec:
               - identifier: main
                 port: http
     persistence:
-      data:
+      # Sorted first so the PVC is mounted at /config before the nested
+      # ConfigMap file/directory mounts below it.
+      00-data:
         existingClaim: home-assistant-storage
         globalMounts:
           - path: /config
+      config:
+        type: configMap
+        name: ha-config
+        globalMounts:
+          - path: /config/configuration.yaml
+            subPath: configuration.yaml
+      packages:
+        type: configMap
+        name: ha-packages
+        globalMounts:
+          - path: /config/packages
+      dashboards:
+        type: configMap
+        name: ha-dashboards
+        globalMounts:
+          - path: /config/dashboards

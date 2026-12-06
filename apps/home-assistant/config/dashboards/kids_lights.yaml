@@ -1,0 +1,16 @@
+title: Kids lights
+views:
+  - title: Tonight
+    cards:
+      - type: entities
+        title: Kids lights — tonight
+        entities:
+          - entity: input_datetime.ava_off
+            name: Ava off at
+          - entity: input_boolean.ava_skip
+            name: Skip Ava tonight
+          - type: divider
+          - entity: input_datetime.eli_off
+            name: Eli off at
+          - entity: input_boolean.eli_skip
+            name: Skip Eli tonight

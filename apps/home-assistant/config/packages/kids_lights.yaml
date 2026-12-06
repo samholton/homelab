@@ -1,0 +1,73 @@
+# Kids lights — nightly off with per-day override.
+# Defaults live in input_datetime.ava_default / eli_default so each value appears once.
+input_datetime:
+  ava_off:
+    name: Ava off tonight
+    has_date: false
+    has_time: true
+    initial: "21:15:00"
+  eli_off:
+    name: Eli off tonight
+    has_date: false
+    has_time: true
+    initial: "22:00:00"
+  ava_default:
+    name: Ava off default
+    has_date: false
+    has_time: true
+    initial: "21:15:00"
+  eli_default:
+    name: Eli off default
+    has_date: false
+    has_time: true
+    initial: "22:00:00"
+
+input_boolean:
+  ava_skip:
+    name: Skip Ava tonight
+  eli_skip:
+    name: Skip Eli tonight
+
+automation:
+  - id: kids_lights_off
+    alias: Kids lights - off tonight
+    mode: single
+    trigger:
+      - platform: time
+        at: input_datetime.ava_off
+        id: ava
+      - platform: time
+        at: input_datetime.eli_off
+        id: eli
+    action:
+      - variables:
+          light: "{{ 'light.ava_light' if trigger.id == 'ava' else 'light.eli_light' }}"
+          skip: "{{ 'input_boolean.ava_skip' if trigger.id == 'ava' else 'input_boolean.eli_skip' }}"
+      - condition: template
+        value_template: "{{ not is_state(skip, 'on') }}"
+      - service: light.turn_off
+        target:
+          entity_id: "{{ light }}"
+
+  - id: kids_lights_seal
+    alias: Kids lights - seal the day
+    # 04:00, not midnight: an override like 00:30 still gets to run before the reset.
+    trigger:
+      - platform: time
+        at: "04:00:00"
+    action:
+      - service: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.ava_off
+        data:
+          time: "{{ states('input_datetime.ava_default') }}"
+      - service: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.eli_off
+        data:
+          time: "{{ states('input_datetime.eli_default') }}"
+      - service: input_boolean.turn_off
+        target:
+          entity_id:
+            - input_boolean.ava_skip
+            - input_boolean.eli_skip

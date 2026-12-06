@@ -1,0 +1,14 @@
+# Teach kustomize that these HelmRelease values refer to generated ConfigMaps,
+# so configMapGenerator's hash suffix is rewritten into the values.
+nameReference:
+  - kind: ConfigMap
+    fieldSpecs:
+      - kind: HelmRelease
+        group: helm.toolkit.fluxcd.io
+        path: spec/values/persistence/config/name
+      - kind: HelmRelease
+        group: helm.toolkit.fluxcd.io
+        path: spec/values/persistence/packages/name
+      - kind: HelmRelease
+        group: helm.toolkit.fluxcd.io
+        path: spec/values/persistence/dashboards/name
