@@ -55,6 +55,7 @@ spec:
               tag: v1.55
             env:
               MEILI_NO_ANALYTICS: true
+              MEILI_UPGRADE_DB: "true"
     service:
       web:
         controller: web
