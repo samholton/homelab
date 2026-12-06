@@ -15,7 +15,7 @@ lovelace:
     kids-lights:
       mode: yaml
       filename: dashboards/kids_lights.yaml
-      title: Kids lights
+      title: Kids Lights
       show_in_sidebar: true
       icon: mdi:lightbulb
 

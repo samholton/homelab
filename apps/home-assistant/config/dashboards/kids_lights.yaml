@@ -1,9 +1,9 @@
-title: Kids lights
+title: Kids Lights
 views:
   - title: Tonight
     cards:
       - type: entities
-        title: Kids lights — tonight
+        title: Kids Lights — tonight
         entities:
           - entity: input_datetime.ava_off
             name: Ava off at
