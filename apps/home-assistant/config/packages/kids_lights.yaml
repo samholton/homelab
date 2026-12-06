@@ -49,8 +49,8 @@ automation:
         target:
           entity_id: "{{ light }}"
 
-  - id: kids_lights_seal
-    alias: Kids lights - seal the day
+  - id: kids_lights_reset
+    alias: Kids lights - reset to defaults
     # 04:00, not midnight: an override like 00:30 still gets to run before the reset.
     trigger:
       - platform: time
