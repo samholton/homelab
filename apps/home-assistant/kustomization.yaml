@@ -1,0 +1,31 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: home-assistant
+
+resources:
+  - namespace.yaml
+  - pvc.yaml
+  - database.yaml
+  - home-assistant-db.secret.yaml
+  - helm-release.yaml
+
+# Generated ConfigMaps are hashed and referenced by the HelmRelease below.
+# A change to any config file changes the hash, which changes the Deployment
+# template and rolls the Home Assistant pod automatically.
+#
+# NOTE: configMapGenerator.files does not support globs. Add new package or
+# dashboard files to the matching list below.
+configMapGenerator:
+  - name: ha-config
+    files:
+      - config/configuration.yaml
+  - name: ha-packages
+    files:
+      - config/packages/kids_lights.yaml
+  - name: ha-dashboards
+    files:
+      - config/dashboards/kids_lights.yaml
+
+configurations:
+  - name-reference.yaml
