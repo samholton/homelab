@@ -28,6 +28,9 @@ spec:
         - namespace: traefik
           podName: traefik-external-*
           program: traefik
+          # /var/log/containers entries are symlinks to the containerd log files.
+          # Poll instead of relying on inotify so log rotation is detected.
+          poll_without_inotify: true
       env:
         - name: COLLECTIONS
           value: crowdsecurity/traefik
