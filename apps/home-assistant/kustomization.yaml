@@ -22,6 +22,7 @@ configMapGenerator:
       - config/configuration.yaml
   - name: ha-packages
     files:
+      - config/packages/light_timers.yaml
       - config/packages/kids_lights.yaml
       - config/packages/mqtt.yaml
   - name: ha-dashboards

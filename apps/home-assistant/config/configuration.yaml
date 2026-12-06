@@ -27,14 +27,6 @@ scene: !include scenes.yaml
 recorder:
   db_url: !secret mariadb_url
 
-input_number:
-  eli_light_timer:
-    name: Eli Light Timer
-    min: 0
-    max: 60
-    step: 5
-    initial: 15
-
 google_assistant:
   project_id: homeassistant-new-59693
   service_account: !include SERVICE_ACCOUNT.JSON
