@@ -47,7 +47,7 @@ spec:
       hostnames:
         - ai.samholton.com
       parentRefs:
-        - name: traefik-internal
+        - name: traefik-external
           namespace: traefik
 
     persistence:
