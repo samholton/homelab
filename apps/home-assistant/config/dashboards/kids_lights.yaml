@@ -14,3 +14,27 @@ views:
             name: Eli off at
           - entity: input_boolean.eli_skip
             name: Skip Eli tonight
+  - title: Sleep timers
+    path: sleep-timers
+    icon: mdi:timer-outline
+    cards:
+      - type: entities
+        title: Ava Light Timer
+        entities:
+          - entity: input_number.ava_light_timer
+            name: Set Timer
+          - entity: input_button.ava_light_snooze
+            name: Activate
+          - entity: sensor.ava_sleep_timer
+            name: Current Timer
+          - entity: light.ava_light
+      - type: entities
+        title: Eli Light Timer
+        entities:
+          - entity: input_number.eli_light_timer
+            name: Set Timer
+          - entity: input_button.eli_light_snooze
+            name: Activate
+          - entity: sensor.eli_sleep_timer
+            name: Current Timer
+          - entity: light.eli_light
