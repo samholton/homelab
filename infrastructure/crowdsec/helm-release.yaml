@@ -1,0 +1,70 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: crowdsec
+  namespace: crowdsec
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: crowdsec
+      version: 0.24.3
+      sourceRef:
+        kind: HelmRepository
+        name: crowdsec
+        namespace: flux-system
+      interval: 1h
+  values:
+    # Nodes use containerd, and the agent reads the CRI log files under
+    # /var/log/containers on each node.
+    container_runtime: containerd
+
+    agent:
+      # Phase 1: observe the external Traefik gateway only. No bouncer is
+      # configured yet, so CrowdSec will detect and record alerts but will not
+      # block any requests.
+      acquisition:
+        - namespace: traefik
+          podName: traefik-external-*
+          program: traefik
+      env:
+        - name: COLLECTIONS
+          value: crowdsecurity/traefik
+      # The agent is a DaemonSet that reads node-local container logs. Run it on
+      # the control-plane nodes too so Traefik is covered if it reschedules.
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+      resources:
+        requests:
+          cpu: 25m
+          memory: 64Mi
+        limits:
+          memory: 256Mi
+      metrics:
+        enabled: true
+        podMonitor:
+          enabled: true
+
+    lapi:
+      # SQLite is fine for a homelab. Keep a single LAPI replica.
+      replicas: 1
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          memory: 512Mi
+      persistentVolume:
+        data:
+          storageClassName: longhorn
+          size: 1Gi
+        config:
+          storageClassName: longhorn
+          size: 100Mi
+      metrics:
+        enabled: true
+        serviceMonitor:
+          enabled: true
