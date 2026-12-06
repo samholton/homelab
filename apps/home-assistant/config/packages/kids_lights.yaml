@@ -24,9 +24,9 @@ input_datetime:
 
 input_boolean:
   ava_skip:
-    name: Skip Ava tonight
+    name: Skip Ava's automated schedule tonight
   eli_skip:
-    name: Skip Eli tonight
+    name: Skip Eli's automated schedule tonight
 
 automation:
   - id: kids_lights_off
