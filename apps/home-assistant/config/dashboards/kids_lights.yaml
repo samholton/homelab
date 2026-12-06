@@ -1,40 +1,55 @@
 title: Kids Lights
 views:
   - title: Tonight
-    cards:
-      - type: entities
-        title: Kids Lights — tonight
-        entities:
-          - entity: input_datetime.ava_off
-            name: Ava off at
-          - entity: input_boolean.ava_skip
-            name: Skip Ava tonight
-          - type: divider
-          - entity: input_datetime.eli_off
-            name: Eli off at
-          - entity: input_boolean.eli_skip
-            name: Skip Eli tonight
-  - title: Sleep timers
-    path: sleep-timers
-    icon: mdi:timer-outline
-    cards:
-      - type: entities
-        title: Ava Light Timer
-        entities:
-          - entity: input_number.ava_light_timer
-            name: Set Timer
-          - entity: input_button.ava_light_snooze
-            name: Activate
-          - entity: sensor.ava_sleep_timer
-            name: Current Timer
-          - entity: light.ava_light
-      - type: entities
-        title: Eli Light Timer
-        entities:
-          - entity: input_number.eli_light_timer
-            name: Set Timer
-          - entity: input_button.eli_light_snooze
-            name: Activate
-          - entity: sensor.eli_sleep_timer
-            name: Current Timer
-          - entity: light.eli_light
+    type: sections
+    max_columns: 1
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Schedule
+            heading_style: title
+            icon: mdi:calendar-clock
+          - type: tile
+            entity: light.ava_light
+            name: Ava light
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: light.eli_light
+            name: Eli light
+            grid_options:
+              columns: 6
+          - type: entities
+            entities:
+              - entity: input_datetime.ava_off
+                name: Ava off at
+              - entity: input_boolean.ava_skip
+              - type: divider
+              - entity: input_datetime.eli_off
+                name: Eli off at
+              - entity: input_boolean.eli_skip
+      - type: grid
+        cards:
+          - type: heading
+            heading: Manual Timer
+            heading_style: title
+            icon: mdi:timer-outline
+          - type: entities
+            title: Ava
+            entities:
+              - entity: input_number.ava_light_timer
+                name: Set Timer
+              - entity: input_button.ava_light_snooze
+                name: Activate
+              - entity: sensor.ava_sleep_timer
+                name: Current Timer
+          - type: entities
+            title: Eli
+            entities:
+              - entity: input_number.eli_light_timer
+                name: Set Timer
+              - entity: input_button.eli_light_snooze
+                name: Activate
+              - entity: sensor.eli_sleep_timer
+                name: Current Timer
