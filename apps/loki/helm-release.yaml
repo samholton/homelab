@@ -22,7 +22,9 @@ spec:
         replication_factor: 1
       schemaConfig:
         configs:
-          - from: 2024-04-01
+          # Keep this quoted. An unquoted YAML date is reserialized by Flux as
+          # RFC3339 (2024-04-01T00:00:00Z), which Loki rejects on startup.
+          - from: "2024-04-01"
             store: tsdb
             object_store: filesystem
             schema: v13
