@@ -23,6 +23,7 @@ configMapGenerator:
   - name: ha-packages
     files:
       - config/packages/kids_lights.yaml
+      - config/packages/mqtt.yaml
   - name: ha-dashboards
     files:
       - config/dashboards/kids_lights.yaml
