@@ -1,0 +1,17 @@
+# Manual sleep timers used by the Node-RED "Scenes" flow.
+# Keep the input_number keys stable; Node-RED references these entity IDs.
+input_number:
+  ava_light_timer:
+    name: Ava Light Timer
+    min: 0
+    max: 60
+    step: 1
+    mode: slider
+    initial: 15
+  eli_light_timer:
+    name: Eli Light Timer
+    min: 0
+    max: 60
+    step: 1
+    mode: slider
+    initial: 15
