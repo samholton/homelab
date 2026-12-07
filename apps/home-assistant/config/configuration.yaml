@@ -9,7 +9,7 @@ homeassistant:
 frontend:
   themes: !include_dir_merge_named themes
 
-# Only this dashboard is YAML-managed; the main dashboard stays in storage mode.
+# YAML-managed dashboards; the main Overview stays in storage mode.
 lovelace:
   dashboards:
     kids-lights:
@@ -18,6 +18,12 @@ lovelace:
       title: Kids Lights
       show_in_sidebar: true
       icon: mdi:lightbulb
+    home-v2:
+      mode: yaml
+      filename: dashboards/home_v2.yaml
+      title: Home v2
+      show_in_sidebar: true
+      icon: mdi:home-edit
 
 # UI-editable YAML files; these remain on the PVC and are not mounted from Git.
 automation: !include automations.yaml

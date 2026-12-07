@@ -1,0 +1,830 @@
+title: Home v2
+views:
+  # ---------------------------------------------------------------
+  # Home: glance + navigation only
+  # ---------------------------------------------------------------
+  - title: Home
+    path: home
+    icon: mdi:home
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: People
+            heading_style: title
+            icon: mdi:account-group
+          - type: grid
+            columns: 2
+            square: false
+            cards:
+              - type: picture-entity
+                entity: person.sam_holton
+                name: Sam
+                show_name: true
+                show_state: true
+                aspect_ratio: "1"
+              - type: picture-entity
+                entity: person.colleen_holton
+                name: Colleen
+                show_name: true
+                show_state: true
+                aspect_ratio: "1"
+          - type: weather-forecast
+            entity: weather.forecast_home
+            show_current: true
+            show_forecast: true
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: At a Glance
+            heading_style: title
+            icon: mdi:view-dashboard
+          - type: grid
+            columns: 2
+            square: false
+            cards:
+              - type: tile
+                entity: sensor.pool_last_temp
+                name: Pool
+                icon: mdi:pool
+                color: teal
+              - type: tile
+                entity: sensor.envoy_202250153447_current_power_production
+                name: Solar
+                icon: mdi:solar-power
+                color: amber
+              - type: tile
+                entity: sensor.envoy_202250153447_current_power_consumption
+                name: Home
+                icon: mdi:home-lightning-bolt
+                color: blue
+              - type: tile
+                entity: sensor.ev9_ev_range
+                name: EV9 Range
+                icon: mdi:car-electric
+                color: green
+              - type: tile
+                entity: cover.ratgdov2_d214cc_door
+                name: Big Garage
+                icon: mdi:garage
+              - type: tile
+                entity: cover.ratgdov2_d21ac3_door
+                name: Small Garage
+                icon: mdi:garage
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Security
+            heading_style: title
+            icon: mdi:shield-home
+          - type: entities
+            title: Doors & Motion
+            state_color: true
+            entities:
+              - binary_sensor.front_door
+              - binary_sensor.garage_entry
+              - binary_sensor.kitchen_door
+              - binary_sensor.master_door
+              - binary_sensor.kitchen_motion
+              - binary_sensor.front_motion
+          - type: picture-entity
+            entity: camera.doorbell_fluent
+            name: Doorbell
+            show_name: false
+            show_state: false
+            camera_view: auto
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Vehicles
+            heading_style: title
+            icon: mdi:car
+          - type: entities
+            entities:
+              - entity: sensor.ev9_ev_range
+                name: EV9 range
+              - entity: sensor.ev9_ev_battery_level
+                name: EV9 battery
+              - entity: sensor.carnival_fuel_level
+                name: Carnival fuel
+              - entity: sensor.carnival_fuel_driving_range
+                name: Carnival range
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Navigate
+            heading_style: title
+            icon: mdi:arrow-right-circle
+          - type: grid
+            columns: 3
+            square: false
+            cards:
+              - type: button
+                name: Main Floor
+                icon: mdi:home-floor-1
+                tap_action:
+                  action: navigate
+                  navigation_path: main-floor
+              - type: button
+                name: Basement
+                icon: mdi:stairs-down
+                tap_action:
+                  action: navigate
+                  navigation_path: basement
+              - type: button
+                name: Outdoors
+                icon: mdi:tree
+                tap_action:
+                  action: navigate
+                  navigation_path: outdoors
+              - type: button
+                name: Security
+                icon: mdi:shield-home
+                tap_action:
+                  action: navigate
+                  navigation_path: security
+              - type: button
+                name: Vehicles
+                icon: mdi:car
+                tap_action:
+                  action: navigate
+                  navigation_path: vehicles
+              - type: button
+                name: Energy
+                icon: mdi:solar-power
+                tap_action:
+                  action: navigate
+                  navigation_path: energy
+              - type: button
+                name: Media
+                icon: mdi:speaker
+                tap_action:
+                  action: navigate
+                  navigation_path: media
+              - type: button
+                name: Decorations
+                icon: mdi:tree-outline
+                tap_action:
+                  action: navigate
+                  navigation_path: decorations
+
+  # ---------------------------------------------------------------
+  # Main floor
+  # ---------------------------------------------------------------
+  - title: Main Floor
+    path: main-floor
+    icon: mdi:home-floor-1
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Entry & Hall
+            heading_style: title
+            icon: mdi:door
+          - type: entities
+            state_color: true
+            entities:
+              - light.entry_light
+              - light.main_hall_light
+              - light.master_hall_light
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Kitchen
+            heading_style: title
+            icon: mdi:silverware-fork-knife
+          - type: tile
+            entity: light.kitchen_table_light
+            name: Kitchen Table
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Family Room
+            heading_style: title
+            icon: mdi:sofa
+          - type: grid
+            columns: 2
+            square: false
+            cards:
+              - type: tile
+                entity: light.family_room_light
+                name: Light
+              - type: tile
+                entity: fan.family_room_fan
+                name: Fan
+              - type: media-control
+                entity: media_player.house_family_room
+              - type: entities
+                title: Input
+                entities:
+                  - input_select.c4_input_family_room
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Office
+            heading_style: title
+            icon: mdi:desk
+          - type: tile
+            entity: light.office_light
+            name: Office Light
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Master Suite
+            heading_style: title
+            icon: mdi:bed-king
+          - type: entities
+            state_color: true
+            entities:
+              - type: section
+                label: Bedroom
+              - entity: light.master_light
+              - entity: switch.sonoff_s31_master_bed_left
+                name: Bed Left
+              - entity: switch.sonoff_s31_master_bed_right
+                name: Bed Right
+              - entity: switch.sonoff_s31_master_lamp
+                name: Lamp
+              - type: section
+                label: Bath
+              - entity: light.master_bath_light
+              - entity: light.master_bath_mirror_light
+              - entity: light.master_toilet_light
+              - entity: switch.master_bath_fan
+              - entity: switch.master_toilet_fan
+              - type: section
+                label: Closets
+              - entity: light.master_closet_light
+              - entity: light.master_hall_closet_light
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Kids Rooms
+            heading_style: title
+            icon: mdi:human-child
+          - type: entities
+            state_color: true
+            entities:
+              - type: section
+                label: Ava
+              - entity: light.ava_light
+              - entity: switch.ava_fan
+              - type: section
+                label: Eli
+              - entity: light.eli_light
+              - entity: switch.eli_fan
+              - type: section
+                label: Kids Bath
+              - entity: light.kids_bath_toilet_light
+              - entity: light.kids_bath_mirror_light
+              - entity: switch.kids_bath_fan
+              - type: section
+                label: Kids Hall
+              - entity: light.kids_hall_light
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Baths
+            heading_style: title
+            icon: mdi:shower
+          - type: entities
+            state_color: true
+            entities:
+              - switch.hall_bath_fan
+
+  # ---------------------------------------------------------------
+  # Basement
+  # ---------------------------------------------------------------
+  - title: Basement
+    path: basement
+    icon: mdi:stairs-down
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Stairs & Hall
+            heading_style: title
+            icon: mdi:stairs
+          - type: entities
+            state_color: true
+            entities:
+              - light.basement_stairs_light
+              - light.basement_hall_light
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bar
+            heading_style: title
+            icon: mdi:glass-cocktail
+          - type: grid
+            columns: 2
+            square: false
+            cards:
+              - type: tile
+                entity: light.basement_bar_light
+                name: Bar Light
+              - type: media-control
+                entity: media_player.house_bar
+              - type: entities
+                title: Input
+                entities:
+                  - input_select.c4_input_bar
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Pool Table
+            heading_style: title
+            icon: mdi:billiards
+          - type: tile
+            entity: light.basement_pool_table_light
+            name: Pool Table Light
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Finished Basement
+            heading_style: title
+            icon: mdi:sofa-outline
+          - type: tile
+            entity: light.finished_basement_light
+            name: Finished Basement Light
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bath
+            heading_style: title
+            icon: mdi:shower
+          - type: entities
+            state_color: true
+            entities:
+              - light.basement_bath_shower_light
+              - switch.basement_bath_fan
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Unfinished
+            heading_style: title
+            icon: mdi:hammer-screwdriver
+          - type: entities
+            state_color: true
+            entities:
+              - light.basement_unfinished_lights
+              - media_player.unfinished_basement_home
+
+  # ---------------------------------------------------------------
+  # Outdoors
+  # ---------------------------------------------------------------
+  - title: Outdoors
+    path: outdoors
+    icon: mdi:tree
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Porch & Garage
+            heading_style: title
+            icon: mdi:garage
+          - type: entities
+            state_color: true
+            entities:
+              - light.porch_garage
+              - cover.ratgdov2_d214cc_door
+              - cover.ratgdov2_d21ac3_door
+              - light.ratgdov2_d214cc_light
+              - light.ratgdov2_d21ac3_light
+              - switch.ratgdov2_d214cc_lock_remotes
+              - switch.ratgdov2_d21ac3_lock_remotes
+              - switch.outdoor_plug_pool_left
+              - switch.outdoor_plug_pool_right
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Landscape
+            heading_style: title
+            icon: mdi:flower
+          - type: tile
+            entity: switch.sonoff_landscape_lights
+            name: Landscape Lights
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Pool
+            heading_style: title
+            icon: mdi:pool
+          - type: gauge
+            entity: sensor.pool_last_temp
+            name: Temperature
+            needle: true
+            min: 50
+            max: 100
+            severity:
+              green: 77
+              yellow: 82
+              red: 86
+          - type: entities
+            state_color: true
+            entities:
+              - water_heater.pool
+              - sensor.pool_last_temp
+              - sensor.pool_desired_temp
+              - sensor.intellichlor_1_salt
+              - binary_sensor.vsf_1
+              - sensor.vsf_1_power
+              - sensor.vsf_1_gpm
+              - binary_sensor.freeze
+              - switch.outdoor_plug_pool_3
+              - input_number.pool_sump_time
+              - input_button.pool_sump_snooze
+              - sensor.pool_sump_time
+          - type: history-graph
+            entities:
+              - sensor.pool_last_temp
+            hours_to_show: 12
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Pool Media
+            heading_style: title
+            icon: mdi:speaker
+          - type: media-control
+            entity: media_player.house_patio
+          - type: media-control
+            entity: media_player.house_pool
+          - type: entities
+            title: Inputs
+            entities:
+              - input_select.c4_input_patio
+              - input_select.c4_input_garage
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Weather
+            heading_style: title
+            icon: mdi:weather-partly-cloudy
+          - type: weather-forecast
+            entity: weather.forecast_home
+            show_current: true
+            show_forecast: true
+
+  # ---------------------------------------------------------------
+  # Security
+  # ---------------------------------------------------------------
+  - title: Security
+    path: security
+    icon: mdi:shield-home
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Doors & Motion
+            heading_style: title
+            icon: mdi:door-open
+          - type: entities
+            state_color: true
+            entities:
+              - binary_sensor.front_door
+              - binary_sensor.garage_entry
+              - binary_sensor.kitchen_door
+              - binary_sensor.master_door
+              - binary_sensor.kitchen_motion
+              - binary_sensor.front_motion
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Windows
+            heading_style: title
+            icon: mdi:window-closed-variant
+          - type: entities
+            state_color: true
+            entities:
+              - binary_sensor.ava_window
+              - binary_sensor.kids_bath_window
+              - binary_sensor.eli_window
+              - binary_sensor.master_right_window
+              - binary_sensor.master_left_window
+              - binary_sensor.master_closet_window
+              - binary_sensor.basement_window
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Garage
+            heading_style: title
+            icon: mdi:garage
+          - type: entities
+            state_color: true
+            entities:
+              - cover.ratgdov2_d214cc_door
+              - cover.ratgdov2_d21ac3_door
+              - light.ratgdov2_d214cc_light
+              - light.ratgdov2_d21ac3_light
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Camera
+            heading_style: title
+            icon: mdi:cctv
+          - type: picture-entity
+            entity: camera.doorbell_fluent
+            name: Doorbell
+            show_name: false
+            show_state: false
+            camera_view: auto
+
+  # ---------------------------------------------------------------
+  # Vehicles (subview)
+  # ---------------------------------------------------------------
+  - title: Vehicles
+    path: vehicles
+    icon: mdi:car
+    subview: true
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: EV9
+            heading_style: title
+            icon: mdi:car-electric
+          - type: thermostat
+            entity: climate.ev9_climate_control
+          - type: entities
+            entities:
+              - lock.ev9_door_lock
+              - sensor.ev9_ev_range
+              - sensor.ev9_ev_battery_level
+              - sensor.ev9_ev_charging_power
+              - sensor.ev9_charge_time_formatted
+              - sensor.ev9_odometer
+              - sensor.ev9_last_updated_at
+              - button.ev9_force_refresh
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Carnival
+            heading_style: title
+            icon: mdi:car
+          - type: thermostat
+            entity: climate.carnival_climate_control
+          - type: entities
+            entities:
+              - lock.carnival_door_lock
+              - sensor.carnival_fuel_driving_range
+              - sensor.carnival_fuel_level
+              - sensor.carnival_car_battery_level
+              - binary_sensor.carnival_tire_pressure_all
+              - sensor.carnival_odometer
+              - sensor.carnival_last_updated_at
+              - button.carnival_force_refresh
+
+  # ---------------------------------------------------------------
+  # Energy (subview)
+  # ---------------------------------------------------------------
+  - title: Energy
+    path: energy
+    icon: mdi:solar-power
+    subview: true
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Live
+            heading_style: title
+            icon: mdi:flash
+          - type: entities
+            entities:
+              - entity: sensor.envoy_202250153447_current_power_production
+                name: Production
+                icon: mdi:weather-sunny
+              - entity: sensor.envoy_202250153447_current_power_consumption
+                name: Consumption
+              - entity: sensor.envoy_202250153447_current_net_power_consumption
+                name: Net Consumption
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Back vs South
+            heading_style: title
+            icon: mdi:solar-panel
+          - type: entities
+            entities:
+              - sensor.solar_production_back
+              - sensor.solar_production_south
+          - type: statistics-graph
+            chart_type: line
+            period: 5minute
+            days_to_show: 4
+            stat_types:
+              - mean
+            entities:
+              - sensor.solar_production_back
+              - sensor.solar_production_south
+            title: Back vs South
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Inverters
+            heading_style: title
+            icon: mdi:solar-panel-large
+          - type: button
+            name: Inverter details
+            icon: mdi:solar-panel-large
+            tap_action:
+              action: navigate
+              navigation_path: solar-inverters
+
+  # ---------------------------------------------------------------
+  # Solar inverter details (subview)
+  # ---------------------------------------------------------------
+  - title: Solar Inverters
+    path: solar-inverters
+    icon: mdi:solar-panel-large
+    subview: true
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Inverter Sensors
+            heading_style: title
+            icon: mdi:solar-panel-large
+          - type: entities
+            entities:
+              - sensor.inverter_202219139247
+              - sensor.inverter_202213124465
+              - sensor.inverter_202219143033
+              - sensor.inverter_202219145832
+              - sensor.inverter_202219150724
+              - sensor.inverter_202220015305
+              - sensor.inverter_202219043056
+              - sensor.inverter_202220017111
+              - sensor.inverter_202219122046
+              - sensor.inverter_202220012814
+              - sensor.inverter_202220012988
+              - sensor.inverter_202219145092
+              - sensor.inverter_202219128490
+              - sensor.inverter_202219042814
+              - sensor.inverter_202220013034
+              - sensor.inverter_202219140912
+              - sensor.inverter_202219150219
+              - sensor.inverter_202219111242
+              - sensor.inverter_202219137122
+              - sensor.inverter_202220015424
+              - sensor.inverter_202219138613
+              - sensor.inverter_202219103083
+              - sensor.inverter_202219121407
+              - sensor.inverter_202219128041
+              - sensor.inverter_202219128104
+              - sensor.inverter_202219134246
+              - sensor.inverter_202219145062
+              - sensor.inverter_202220000489
+              - sensor.inverter_202220001412
+              - sensor.inverter_202220004147
+              - sensor.inverter_202220011547
+              - sensor.inverter_202220012997
+              - sensor.inverter_202220014319
+              - sensor.inverter_202220015061
+              - sensor.inverter_202220015198
+              - sensor.inverter_202220015246
+              - sensor.inverter_202220015344
+              - sensor.inverter_202220015977
+              - sensor.inverter_202220016159
+              - sensor.inverter_202220016278
+              - sensor.inverter_202220016496
+
+  # ---------------------------------------------------------------
+  # Media (subview)
+  # ---------------------------------------------------------------
+  - title: Media
+    path: media
+    icon: mdi:speaker
+    subview: true
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: House Audio
+            heading_style: title
+            icon: mdi:speaker-multiple
+          - type: grid
+            columns: 2
+            square: false
+            cards:
+              - type: media-control
+                entity: media_player.house_bar
+              - type: media-control
+                entity: media_player.house_family_room
+              - type: media-control
+                entity: media_player.house_patio
+              - type: media-control
+                entity: media_player.house_pool
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Other Speakers
+            heading_style: title
+            icon: mdi:speaker
+          - type: grid
+            columns: 2
+            square: false
+            cards:
+              - type: media-control
+                entity: media_player.master_bedroom
+              - type: media-control
+                entity: media_player.kitchen_speaker
+              - type: media-control
+                entity: media_player.unfinished_basement_home
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Inputs
+            heading_style: title
+            icon: mdi:audio-input-stereo-minijack
+          - type: entities
+            entities:
+              - input_select.c4_input_bar
+              - input_select.c4_input_family_room
+              - input_select.c4_input_garage
+              - input_select.c4_input_patio
+
+  # ---------------------------------------------------------------
+  # Decorations (subview)
+  # ---------------------------------------------------------------
+  - title: Decorations
+    path: decorations
+    icon: mdi:tree-outline
+    subview: true
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Indoor
+            heading_style: title
+            icon: mdi:pine-tree
+          - type: entities
+            state_color: true
+            entities:
+              - switch.sonoff_glass_tree
+              - switch.sonoff_kitchen_right
+              - switch.sonoff_kitchen_left
+              - switch.sonoff_eli
+              - switch.sonoff_s31_ava
+              - switch.sonoff_garland
+              - switch.sonoff_front_tree_2
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Outdoor
+            heading_style: title
+            icon: mdi:tree
+          - type: entities
+            state_color: true
+            entities:
+              - switch.outdoor_plug_1
+              - switch.outdoor_plug_1_two
+              - switch.outdoor_plug_3_one
+              - switch.outdoor_plug_3_two

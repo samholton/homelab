@@ -28,6 +28,7 @@ configMapGenerator:
   - name: ha-dashboards
     files:
       - config/dashboards/kids_lights.yaml
+      - config/dashboards/home_v2.yaml
 
 configurations:
   - name-reference.yaml
