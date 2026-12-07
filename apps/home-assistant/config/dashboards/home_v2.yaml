@@ -8,6 +8,7 @@ views:
     icon: mdi:home
     type: sections
     max_columns: 3
+    dense_section_placement: true
     sections:
       - type: grid
         cards:
@@ -184,6 +185,7 @@ views:
     icon: mdi:home-floor-1
     type: sections
     max_columns: 3
+    dense_section_placement: true
     sections:
       - type: grid
         cards:
@@ -316,6 +318,7 @@ views:
     icon: mdi:stairs-down
     type: sections
     max_columns: 3
+    dense_section_placement: true
     sections:
       - type: grid
         cards:
@@ -401,6 +404,7 @@ views:
     icon: mdi:tree
     type: sections
     max_columns: 3
+    dense_section_placement: true
     sections:
       - type: grid
         cards:
@@ -502,6 +506,7 @@ views:
     icon: mdi:shield-home
     type: sections
     max_columns: 3
+    dense_section_placement: true
     sections:
       - type: grid
         cards:
@@ -572,6 +577,7 @@ views:
     subview: true
     type: sections
     max_columns: 2
+    dense_section_placement: true
     sections:
       - type: grid
         cards:
@@ -620,6 +626,7 @@ views:
     subview: true
     type: sections
     max_columns: 2
+    dense_section_placement: true
     sections:
       - type: grid
         cards:
@@ -680,6 +687,7 @@ views:
     subview: true
     type: sections
     max_columns: 2
+    dense_section_placement: true
     sections:
       - type: grid
         cards:
@@ -740,6 +748,7 @@ views:
     subview: true
     type: sections
     max_columns: 2
+    dense_section_placement: true
     sections:
       - type: grid
         cards:
@@ -799,6 +808,7 @@ views:
     subview: true
     type: sections
     max_columns: 2
+    dense_section_placement: true
     sections:
       - type: grid
         cards:
