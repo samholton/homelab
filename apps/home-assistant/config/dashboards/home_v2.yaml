@@ -111,6 +111,12 @@ views:
                   action: navigate
                   navigation_path: basement
               - type: button
+                name: Media
+                icon: mdi:speaker
+                tap_action:
+                  action: navigate
+                  navigation_path: media
+              - type: button
                 name: Decorations
                 icon: mdi:tree-outline
                 tap_action:
@@ -146,12 +152,6 @@ views:
                 tap_action:
                   action: navigate
                   navigation_path: security
-              - type: button
-                name: Solar Inverters
-                icon: mdi:solar-panel-large
-                tap_action:
-                  action: navigate
-                  navigation_path: solar-inverters
 
   # ---------------------------------------------------------------
   # Main floor
