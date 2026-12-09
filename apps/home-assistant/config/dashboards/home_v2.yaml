@@ -1082,6 +1082,505 @@ views:
             camera_view: auto
 
   # ---------------------------------------------------------------
+  # Safety
+  # ---------------------------------------------------------------
+  - title: Safety
+    path: safety
+    icon: mdi:shield-alert
+    type: sections
+    max_columns: 2
+    dense_section_placement: true
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Water & Freeze
+            heading_style: title
+            icon: mdi:water-alert
+          - type: entities
+            state_color: true
+            entities:
+              - type: section
+                label: Kitchen Sink
+              - entity: binary_sensor.ls_kitchen_sink_water_leak_detected
+                name:
+                  type: entity
+                icon: mdi:water-alert
+              - entity: binary_sensor.ls_kitchen_sink_sensor_state_freeze
+                name:
+                  type: entity
+                icon: mdi:snowflake-alert
+              - entity: binary_sensor.ls_kitchen_sink_overheat_detected
+                name:
+                  type: entity
+                icon: mdi:thermometer-alert
+              - entity: binary_sensor.ls_kitchen_sink_sensor_state_tamper
+                name:
+                  type: entity
+                icon: mdi:alert
+              - type: section
+                label: Master Toilet
+              - entity: binary_sensor.ls_master_toilet_water_leak_detected
+                name:
+                  type: entity
+                icon: mdi:water-alert
+              - entity: binary_sensor.ls_master_toilet_sensor_state_freeze
+                name:
+                  type: entity
+                icon: mdi:snowflake-alert
+              - entity: binary_sensor.ls_master_toilet_overheat_detected
+                name:
+                  type: entity
+                icon: mdi:thermometer-alert
+              - entity: binary_sensor.ls_master_toilet_sensor_state_tamper
+                name:
+                  type: entity
+                icon: mdi:alert
+              - type: section
+                label: Basement
+              - entity: binary_sensor.ls_basement_water_leak_detected
+                name:
+                  type: entity
+                icon: mdi:water-alert
+              - entity: binary_sensor.ls_basement_sensor_state_freeze
+                name:
+                  type: entity
+                icon: mdi:snowflake-alert
+              - entity: binary_sensor.ls_basement_overheat_detected
+                name:
+                  type: entity
+                icon: mdi:thermometer-alert
+              - entity: binary_sensor.ls_basement_sensor_state_tamper
+                name:
+                  type: entity
+                icon: mdi:alert
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Environment
+            heading_style: title
+            icon: mdi:thermometer
+          - type: entities
+            state_color: true
+            entities:
+              - entity: sensor.basement_temperature
+                name:
+                  type: entity
+                icon: mdi:thermometer
+              - entity: sensor.basement_humidity
+                name:
+                  type: entity
+                icon: mdi:water-percent
+              - entity: sensor.hall_bath_temperature
+                name:
+                  type: entity
+                icon: mdi:thermometer
+              - entity: sensor.hall_bath_humidity
+                name:
+                  type: entity
+                icon: mdi:water-percent
+              - entity: sensor.ls_kitchen_sink_air_temperature
+                name:
+                  type: entity
+                icon: mdi:thermometer
+              - entity: sensor.ls_master_toilet_air_temperature
+                name:
+                  type: entity
+                icon: mdi:thermometer
+              - entity: sensor.ls_basement_air_temperature
+                name:
+                  type: entity
+                icon: mdi:thermometer
+
+  # ---------------------------------------------------------------
+  # Media
+  # ---------------------------------------------------------------
+  - title: Media
+    path: media
+    icon: mdi:speaker
+    type: sections
+    max_columns: 2
+    dense_section_placement: true
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: C4 Matrix Amp
+            heading_style: title
+            icon: mdi:audio-input-stereo-minijack
+          - type: entities
+            state_color: true
+            entities:
+              - type: section
+                label: Bar
+              - entity: input_select.c4_input_bar
+                name:
+                  type: entity
+                icon: mdi:audio-input-stereo-minijack
+              - entity: input_number.c4_volume_bar
+                name:
+                  type: entity
+                icon: mdi:volume-high
+              - type: section
+                label: Family Room
+              - entity: input_select.c4_input_family_room
+                name:
+                  type: entity
+                icon: mdi:audio-input-stereo-minijack
+              - entity: input_number.c4_volume_family_room
+                name:
+                  type: entity
+                icon: mdi:volume-high
+              - type: section
+                label: Garage
+              - entity: input_select.c4_input_garage
+                name:
+                  type: entity
+                icon: mdi:audio-input-stereo-minijack
+              - entity: input_number.c4_volume_garage
+                name:
+                  type: entity
+                icon: mdi:volume-high
+              - type: section
+                label: Patio
+              - entity: input_select.c4_input_patio
+                name:
+                  type: entity
+                icon: mdi:audio-input-stereo-minijack
+              - entity: input_number.c4_volume_patio
+                name:
+                  type: entity
+                icon: mdi:volume-high
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Media Players
+            heading_style: title
+            icon: mdi:speaker-multiple
+          - type: grid
+            columns: 2
+            square: false
+            cards:
+              - type: media-control
+                entity: media_player.house_bar
+                name:
+                  type: entity
+
+              - type: media-control
+                entity: media_player.house_family_room
+                name:
+                  type: entity
+
+              - type: media-control
+                entity: media_player.house_patio
+                name:
+                  type: entity
+
+              - type: media-control
+                entity: media_player.house_pool
+                name:
+                  type: entity
+
+              - type: media-control
+                entity: media_player.master_bedroom
+                name:
+                  type: entity
+
+              - type: media-control
+                entity: media_player.kitchen_speaker
+                name:
+                  type: entity
+
+              - type: media-control
+                entity: media_player.unfinished_basement_home
+                name:
+                  type: entity
+
+  # ---------------------------------------------------------------
+  # System
+  # ---------------------------------------------------------------
+  - title: System
+    path: system
+    icon: mdi:tools
+    type: sections
+    max_columns: 2
+    dense_section_placement: true
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Low Batteries
+            heading_style: title
+            icon: mdi:battery-alert
+          - type: entities
+            state_color: true
+            entities:
+              - entity: binary_sensor.ava_window_battery
+                name:
+                  type: entity
+                icon: mdi:battery-alert
+              - entity: binary_sensor.basement_window_battery
+                name:
+                  type: entity
+                icon: mdi:battery-alert
+              - entity: binary_sensor.carnival_smart_key_battery_warning
+                name:
+                  type: entity
+                icon: mdi:battery-alert
+              - entity: binary_sensor.eli_window_battery
+                name:
+                  type: entity
+                icon: mdi:battery-alert
+              - entity: binary_sensor.ev9_smart_key_battery_warning
+                name:
+                  type: entity
+                icon: mdi:battery-alert
+              - entity: binary_sensor.front_door_battery
+                name:
+                  type: entity
+                icon: mdi:battery-alert
+              - entity: binary_sensor.front_motion_battery
+                name:
+                  type: entity
+                icon: mdi:battery-alert
+              - entity: binary_sensor.garage_entry_battery
+                name:
+                  type: entity
+                icon: mdi:battery-alert
+              - entity: binary_sensor.kids_bath_window_battery
+                name:
+                  type: entity
+                icon: mdi:battery-alert
+              - entity: binary_sensor.kitchen_door_battery
+                name:
+                  type: entity
+                icon: mdi:battery-alert
+              - entity: binary_sensor.kitchen_motion_battery
+                name:
+                  type: entity
+                icon: mdi:battery-alert
+              - entity: binary_sensor.ls_kitchen_sink_low_battery_level
+                name:
+                  type: entity
+                icon: mdi:battery-alert
+              - entity: binary_sensor.ls_master_toilet_low_battery_level
+                name:
+                  type: entity
+                icon: mdi:battery-alert
+              - entity: binary_sensor.master_closet_motion_low_battery_level
+                name:
+                  type: entity
+                icon: mdi:battery-alert
+              - entity: binary_sensor.master_closet_window_battery
+                name:
+                  type: entity
+                icon: mdi:battery-alert
+              - entity: binary_sensor.master_door_battery
+                name:
+                  type: entity
+                icon: mdi:battery-alert
+              - entity: binary_sensor.master_left_window_battery
+                name:
+                  type: entity
+                icon: mdi:battery-alert
+              - entity: binary_sensor.master_right_window_battery
+                name:
+                  type: entity
+                icon: mdi:battery-alert
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Updates
+            heading_style: title
+            icon: mdi:package-up
+          - type: entities
+            state_color: true
+            entities:
+              - entity: update.advanced_camera_card_update
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.ava_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.basement_bar_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.basement_bath_fan_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.basement_bath_shower_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.basement_hall_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.basement_pool_table_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.basement_stairs_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.basement_unfinished_lights_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.control4_media_player_update
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.doorbell_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.eli_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.entry_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.family_room_fan_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.family_room_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.finished_basement_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.hall_bath_fan_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.kia_uvo_hyundai_bluelink_update
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.kids_bath_fan_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.kids_bath_mirror_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.kids_bath_toilet_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.kids_hall_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.kitchen_table_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.ls_basement_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.ls_kitchen_sink_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.ls_master_toilet_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.main_hall_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.master_bath_fan_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.master_bath_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.master_bath_mirror_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.master_closet_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.master_closet_motion_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.master_hall_closet_door_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.master_hall_closet_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.master_hall_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.master_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.master_toilet_fan_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.master_toilet_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.node_red_companion_update
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.office_light_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.pentair_intellicenter_update
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.pentair_intellicenter_update_2
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.porch_garage_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.scooper2_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+              - entity: update.z_stick_gen5_usb_controller_firmware
+                name:
+                  type: entity
+                icon: mdi:package-up
+
+  # ---------------------------------------------------------------
   # Solar inverter details (subview)
   # ---------------------------------------------------------------
   - title: Solar Inverters
