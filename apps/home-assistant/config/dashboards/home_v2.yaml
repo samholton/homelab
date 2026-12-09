@@ -388,6 +388,66 @@ views:
                 icon: mdi:fan
 
   # ---------------------------------------------------------------
+  # Media
+  # ---------------------------------------------------------------
+  - title: Media
+    path: media
+    icon: mdi:speaker
+    type: sections
+    max_columns: 2
+    dense_section_placement: true
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: House Audio
+            heading_style: title
+            icon: mdi:speaker-multiple
+          - type: grid
+            columns: 2
+            square: false
+            cards:
+              - type: media-control
+                entity: media_player.house_bar
+                name:
+                  type: entity
+              - type: media-control
+                entity: media_player.house_family_room
+                name:
+                  type: entity
+              - type: media-control
+                entity: media_player.house_patio
+                name:
+                  type: entity
+              - type: media-control
+                entity: media_player.house_pool
+                name:
+                  type: entity
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Other Speakers
+            heading_style: title
+            icon: mdi:speaker
+          - type: grid
+            columns: 2
+            square: false
+            cards:
+              - type: media-control
+                entity: media_player.master_bedroom
+                name:
+                  type: entity
+              - type: media-control
+                entity: media_player.kitchen_speaker
+                name:
+                  type: entity
+              - type: media-control
+                entity: media_player.unfinished_basement_home
+                name:
+                  type: entity
+
+  # ---------------------------------------------------------------
   # Decorations
   # ---------------------------------------------------------------
   - title: Decorations
@@ -1192,111 +1252,6 @@ views:
                 name:
                   type: entity
                 icon: mdi:thermometer
-
-  # ---------------------------------------------------------------
-  # Media
-  # ---------------------------------------------------------------
-  - title: Media
-    path: media
-    icon: mdi:speaker
-    type: sections
-    max_columns: 2
-    dense_section_placement: true
-    sections:
-      - type: grid
-        cards:
-          - type: heading
-            heading: C4 Matrix Amp
-            heading_style: title
-            icon: mdi:audio-input-stereo-minijack
-          - type: entities
-            state_color: true
-            entities:
-              - type: section
-                label: Bar
-              - entity: input_select.c4_input_bar
-                name:
-                  type: entity
-                icon: mdi:audio-input-stereo-minijack
-              - entity: input_number.c4_volume_bar
-                name:
-                  type: entity
-                icon: mdi:volume-high
-              - type: section
-                label: Family Room
-              - entity: input_select.c4_input_family_room
-                name:
-                  type: entity
-                icon: mdi:audio-input-stereo-minijack
-              - entity: input_number.c4_volume_family_room
-                name:
-                  type: entity
-                icon: mdi:volume-high
-              - type: section
-                label: Garage
-              - entity: input_select.c4_input_garage
-                name:
-                  type: entity
-                icon: mdi:audio-input-stereo-minijack
-              - entity: input_number.c4_volume_garage
-                name:
-                  type: entity
-                icon: mdi:volume-high
-              - type: section
-                label: Patio
-              - entity: input_select.c4_input_patio
-                name:
-                  type: entity
-                icon: mdi:audio-input-stereo-minijack
-              - entity: input_number.c4_volume_patio
-                name:
-                  type: entity
-                icon: mdi:volume-high
-
-      - type: grid
-        cards:
-          - type: heading
-            heading: Media Players
-            heading_style: title
-            icon: mdi:speaker-multiple
-          - type: grid
-            columns: 2
-            square: false
-            cards:
-              - type: media-control
-                entity: media_player.house_bar
-                name:
-                  type: entity
-
-              - type: media-control
-                entity: media_player.house_family_room
-                name:
-                  type: entity
-
-              - type: media-control
-                entity: media_player.house_patio
-                name:
-                  type: entity
-
-              - type: media-control
-                entity: media_player.house_pool
-                name:
-                  type: entity
-
-              - type: media-control
-                entity: media_player.master_bedroom
-                name:
-                  type: entity
-
-              - type: media-control
-                entity: media_player.kitchen_speaker
-                name:
-                  type: entity
-
-              - type: media-control
-                entity: media_player.unfinished_basement_home
-                name:
-                  type: entity
 
   # ---------------------------------------------------------------
   # System
