@@ -494,6 +494,10 @@ views:
                 name:
                   type: entity
                 icon: mdi:pine-tree
+              - entity: switch.sonoff_s31_travel_tree
+                name:
+                  type: entity
+                icon: mdi:pine-tree
 
       - type: grid
         cards:
