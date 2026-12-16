@@ -71,7 +71,7 @@ spec:
         clientIdExistingSecretKey: OAUTH_CLIENT_ID
         clientExistingSecretKey: OAUTH_CLIENT_SECRET
         providerUrl: https://authentik.samholton.com/application/o/open-webui/.well-known/openid-configuration
-        providerName: Holton Cloud Auth
+        providerName: Holton Cloud
         scopes: openid email profile
       roleManagement:
         rolesClaim: groups

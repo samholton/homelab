@@ -51,7 +51,7 @@ spec:
               OIDC_CONFIGURATION_URL: https://authentik.samholton.com/application/o/mealie/.well-known/openid-configuration
               OIDC_AUTO_REDIRECT: true
               OIDC_REMEMBER_ME: true
-              OIDC_PROVIDER_NAME: Holton Cloud Auth
+              OIDC_PROVIDER_NAME: Holton Cloud
             envFrom:
               - secret: mealie-secret
     service:

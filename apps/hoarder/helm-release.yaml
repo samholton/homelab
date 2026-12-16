@@ -29,7 +29,7 @@ spec:
               NEXTAUTH_URL: https://karakeep.samholton.com
               DISABLE_SIGNUPS: false
               OAUTH_WELLKNOWN_URL: https://authentik.samholton.com/application/o/hoarder/.well-known/openid-configuration
-              OAUTH_PROVIDER_NAME: Holton Cloud Auth
+              OAUTH_PROVIDER_NAME: Holton Cloud
             envFrom:
               - secret: hoarder-secret
       chrome:
