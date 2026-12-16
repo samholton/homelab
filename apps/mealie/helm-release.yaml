@@ -24,6 +24,8 @@ spec:
               tag: v3.33.0
             env:
               ALLOW_SIGNUP: "false"
+              DEFAULT_GROUP: "Holton Family"
+              DEFAULT_HOUSEHOLD: "New Members"
               PUID: 1000
               PGID: 1000
               TZ: America/New_York
