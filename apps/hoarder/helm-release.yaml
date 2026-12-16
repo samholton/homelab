@@ -26,7 +26,7 @@ spec:
               MEILI_ADDR: http://hoarder-meilisearch:7700
               BROWSER_WEB_URL: http://hoarder-chrome:9222
               DATA_DIR: /data
-              NEXTAUTH_URL: https://hoarder.samholton.com
+              NEXTAUTH_URL: https://karakeep.samholton.com
               DISABLE_SIGNUPS: false
               OAUTH_WELLKNOWN_URL: https://authentik.samholton.com/application/o/hoarder/.well-known/openid-configuration
               OAUTH_PROVIDER_NAME: Holton Cloud Auth
@@ -75,7 +75,7 @@ spec:
     route:
       web:
         hostnames:
-          - hoarder.samholton.com
+          - karakeep.samholton.com
         parentRefs:
           - name: traefik-internal
             namespace: traefik
