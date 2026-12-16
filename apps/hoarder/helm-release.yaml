@@ -77,7 +77,7 @@ spec:
         hostnames:
           - karakeep.samholton.com
         parentRefs:
-          - name: traefik-internal
+          - name: traefik-external
             namespace: traefik
         rules:
           - backendRefs:
