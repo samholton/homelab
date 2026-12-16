@@ -16,6 +16,17 @@ spec:
       interval: 1h
   values:
     global:
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      volumeMounts:
+        - name: authentik-data
+          mountPath: /data
+      volumes:
+        - name: authentik-data
+          persistentVolumeClaim:
+            claimName: authentik-data
       env:
         - name: AUTHENTIK_POSTGRESQL__USER
           valueFrom:
