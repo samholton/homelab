@@ -40,7 +40,7 @@ spec:
       tcp:
         controller: main
         type: LoadBalancer
-        loadBalancerIP: 192.168.2.5
+        loadBalancerIP: 192.168.100.5
         ports:
           tcp:
             protocol: TCP
