@@ -1182,6 +1182,10 @@ views:
                 name:
                   type: entity
                 icon: mdi:alert
+              - entity: sensor.ls_kitchen_sink_air_temperature
+                name:
+                  type: entity
+                icon: mdi:thermometer
               - type: section
                 label: Master Toilet
               - entity: binary_sensor.ls_master_toilet_water_leak_detected
@@ -1200,6 +1204,10 @@ views:
                 name:
                   type: entity
                 icon: mdi:alert
+              - entity: sensor.ls_master_toilet_air_temperature
+                name:
+                  type: entity
+                icon: mdi:thermometer
               - type: section
                 label: Basement
               - entity: binary_sensor.ls_basement_water_leak_detected
@@ -1218,6 +1226,10 @@ views:
                 name:
                   type: entity
                 icon: mdi:alert
+              - entity: sensor.ls_basement_air_temperature
+                name:
+                  type: entity
+                icon: mdi:thermometer
 
       - type: grid
         cards:
@@ -1228,6 +1240,8 @@ views:
           - type: entities
             state_color: true
             entities:
+              - type: section
+                label: Basement
               - entity: sensor.basement_temperature
                 name:
                   type: entity
@@ -1236,6 +1250,8 @@ views:
                 name:
                   type: entity
                 icon: mdi:water-percent
+              - type: section
+                label: Hall Bath
               - entity: sensor.hall_bath_temperature
                 name:
                   type: entity
@@ -1244,6 +1260,8 @@ views:
                 name:
                   type: entity
                 icon: mdi:water-percent
+              - type: section
+                label: Ava
               - entity: sensor.ava_temperature
                 name:
                   type: entity
@@ -1252,6 +1270,8 @@ views:
                 name:
                   type: entity
                 icon: mdi:water-percent
+              - type: section
+                label: Eli
               - entity: sensor.eli_temperature
                 name:
                   type: entity
@@ -1260,6 +1280,8 @@ views:
                 name:
                   type: entity
                 icon: mdi:water-percent
+              - type: section
+                label: Master
               - entity: sensor.master_temperature
                 name:
                   type: entity
@@ -1268,18 +1290,6 @@ views:
                 name:
                   type: entity
                 icon: mdi:water-percent
-              - entity: sensor.ls_kitchen_sink_air_temperature
-                name:
-                  type: entity
-                icon: mdi:thermometer
-              - entity: sensor.ls_master_toilet_air_temperature
-                name:
-                  type: entity
-                icon: mdi:thermometer
-              - entity: sensor.ls_basement_air_temperature
-                name:
-                  type: entity
-                icon: mdi:thermometer
 
   # ---------------------------------------------------------------
   # System
