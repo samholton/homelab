@@ -1182,6 +1182,10 @@ views:
                 name:
                   type: entity
                 icon: mdi:alert
+              - entity: sensor.ls_kitchen_sink_air_temperature
+                name:
+                  type: entity
+                icon: mdi:thermometer
               - type: section
                 label: Master Toilet
               - entity: binary_sensor.ls_master_toilet_water_leak_detected
@@ -1200,6 +1204,10 @@ views:
                 name:
                   type: entity
                 icon: mdi:alert
+              - entity: sensor.ls_master_toilet_air_temperature
+                name:
+                  type: entity
+                icon: mdi:thermometer
               - type: section
                 label: Basement
               - entity: binary_sensor.ls_basement_water_leak_detected
@@ -1218,6 +1226,10 @@ views:
                 name:
                   type: entity
                 icon: mdi:alert
+              - entity: sensor.ls_basement_air_temperature
+                name:
+                  type: entity
+                icon: mdi:thermometer
 
       - type: grid
         cards:
@@ -1238,10 +1250,6 @@ views:
                 name:
                   type: entity
                 icon: mdi:water-percent
-              - entity: sensor.ls_basement_air_temperature
-                name:
-                  type: entity
-                icon: mdi:thermometer
               - type: section
                 label: Hall Bath
               - entity: sensor.hall_bath_temperature
@@ -1282,18 +1290,6 @@ views:
                 name:
                   type: entity
                 icon: mdi:water-percent
-              - type: section
-                label: Kitchen Sink
-              - entity: sensor.ls_kitchen_sink_air_temperature
-                name:
-                  type: entity
-                icon: mdi:thermometer
-              - type: section
-                label: Master Toilet
-              - entity: sensor.ls_master_toilet_air_temperature
-                name:
-                  type: entity
-                icon: mdi:thermometer
 
   # ---------------------------------------------------------------
   # System
