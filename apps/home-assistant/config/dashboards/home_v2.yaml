@@ -1244,6 +1244,30 @@ views:
                 name:
                   type: entity
                 icon: mdi:water-percent
+              - entity: sensor.ava_temperature
+                name:
+                  type: entity
+                icon: mdi:thermometer
+              - entity: sensor.ava_humidity
+                name:
+                  type: entity
+                icon: mdi:water-percent
+              - entity: sensor.eli_temperature
+                name:
+                  type: entity
+                icon: mdi:thermometer
+              - entity: sensor.eli_humidity
+                name:
+                  type: entity
+                icon: mdi:water-percent
+              - entity: sensor.master_temperature
+                name:
+                  type: entity
+                icon: mdi:thermometer
+              - entity: sensor.master_humidity
+                name:
+                  type: entity
+                icon: mdi:water-percent
               - entity: sensor.ls_kitchen_sink_air_temperature
                 name:
                   type: entity
