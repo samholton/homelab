@@ -1,0 +1,13 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: BackendTLSPolicy
+metadata:
+  name: rustfs-console
+  namespace: rustfs
+spec:
+  targetRefs:
+    - group: ""
+      kind: Service
+      name: rustfs-console
+  validation:
+    hostname: rustfs.samholton.com
+    wellKnownCACertificates: System
