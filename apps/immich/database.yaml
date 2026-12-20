@@ -16,6 +16,11 @@ spec:
   postgresql:
     shared_preload_libraries:
       - "vchord.so"
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: immich-pg-backup
   storage:
     storageClass: longhorn
     size: 32Gi

@@ -1,0 +1,23 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: cnpg
+  namespace: monitoring
+spec:
+  # Scrape all CNPG cluster instance pods. Future clusters are picked up
+  # automatically as long as they use the standard cnpg.io/cluster label.
+  namespaceSelector:
+    any: true
+  selector:
+    matchExpressions:
+      - key: cnpg.io/cluster
+        operator: Exists
+  podMetricsEndpoints:
+    - port: metrics
+      relabelings:
+        # Expose the CNPG cluster name as a metric label so alerts can group
+        # by namespace and cluster without hardcoding either.
+        - sourceLabels:
+            - __meta_kubernetes_pod_label_cnpg_io_cluster
+          targetLabel: cnpg_cluster
+          action: replace
