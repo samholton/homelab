@@ -19,5 +19,20 @@ variable "cnpg_clusters" {
     immich = {
       prefix = "immich-pg"
     }
+    authentik = {
+      prefix = "authentik-pg"
+    }
+    "home-assistant" = {
+      prefix = "home-assistant-pg"
+    }
+    nextcloud = {
+      prefix = "nextcloud-pg"
+    }
+    openwebui = {
+      prefix = "openwebui-pg"
+    }
+    paperless = {
+      prefix = "paperless-pg"
+    }
   }
 }

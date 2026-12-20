@@ -75,6 +75,11 @@ Create these local IAM users manually in RustFS Console with no policy attached
 (Terraform will attach the generated `cnpg-<cluster>-backup` policy):
 
 - `cnpg-immich`
+- `cnpg-authentik`
+- `cnpg-home-assistant`
+- `cnpg-nextcloud`
+- `cnpg-openwebui`
+- `cnpg-paperless`
 
 Store each user's key only in the corresponding app's SOPS Kubernetes Secret,
 such as the Immich Barman secret. Terraform does not receive or store these

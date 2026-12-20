@@ -12,6 +12,11 @@ spec:
       owner: openwebui
       secret:
         name: openwebui-db-secret
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: openwebui-pg-backup
   storage:
     storageClass: longhorn
     size: 8Gi

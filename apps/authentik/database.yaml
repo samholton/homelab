@@ -13,6 +13,11 @@ spec:
       owner: authentik
       secret:
         name: authentik-db-secret
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: authentik-pg-backup
   storage:
     storageClass: longhorn
     size: 32Gi

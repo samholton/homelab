@@ -12,6 +12,11 @@ spec:
       owner: paperless
       secret:
         name: paperless-db-secret
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: paperless-pg-backup
   storage:
     storageClass: longhorn
     size: 8Gi
