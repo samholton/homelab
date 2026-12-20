@@ -8,6 +8,8 @@ resources:
   - pvc.yaml
   - database.yaml
   - home-assistant-db.secret.yaml
+  - home-assistant-pg-s3.secret.yaml
+  - home-assistant-pg-backup.yaml
   - helm-release.yaml
 
 # Generated ConfigMaps are hashed and referenced by the HelmRelease below.

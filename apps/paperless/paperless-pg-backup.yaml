@@ -1,0 +1,49 @@
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: paperless-pg-backup
+  namespace: paperless
+spec:
+  retentionPolicy: "90d"
+  configuration:
+    destinationPath: s3://cnpg-backups/paperless-pg/
+    endpointURL: https://s3.samholton.com:30292
+    s3AddressingStyle: path
+    s3Credentials:
+      accessKeyId:
+        name: paperless-pg-s3
+        key: ACCESS_KEY_ID
+      secretAccessKey:
+        name: paperless-pg-s3
+        key: ACCESS_SECRET_KEY
+      region:
+        name: paperless-pg-s3
+        key: AWS_REGION
+    wal:
+      compression: gzip
+      maxParallel: 4
+    data:
+      compression: gzip
+      jobs: 2
+  instanceSidecarConfiguration:
+    env:
+      - name: AWS_REQUEST_CHECKSUM_CALCULATION
+        value: when_required
+      - name: AWS_RESPONSE_CHECKSUM_VALIDATION
+        value: when_required
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  name: paperless-pg-weekly
+  namespace: paperless
+spec:
+  # Staggered weekly base backup (Friday 04:00); WAL archiving stays continuous for 90-day PITR.
+  schedule: "0 0 4 * * 5"
+  immediate: true
+  backupOwnerReference: self
+  cluster:
+    name: paperless-pg
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
