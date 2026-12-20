@@ -4,7 +4,7 @@ metadata:
   name: immich-pg
   namespace: immich
 spec:
-  imageName: tensorchord/cloudnative-vectorchord:16.9-0.3.0
+  imageName: ghcr.io/cloudnative-pg/postgresql:19.0-standard-bookworm
   instances: 2
   primaryUpdateStrategy: unsupervised
   bootstrap:
@@ -15,12 +15,18 @@ spec:
         name: immich-db-secret
   postgresql:
     shared_preload_libraries:
-      - "vchord.so"
+      - "vchord"
+    extensions:
+      - name: vchord
+        image:
+          reference: ghcr.io/pgsty/cnpg/vchord:1.5.0-19
   plugins:
     - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true
       parameters:
         barmanObjectName: immich-pg-backup
+        # Keep archives separated across PostgreSQL major versions.
+        serverName: immich-pg-pg19
   storage:
     storageClass: longhorn
     size: 32Gi
