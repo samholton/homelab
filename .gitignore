@@ -1,2 +1,7 @@
 **/.decrypted*
 .DS_Store
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfplan.*
