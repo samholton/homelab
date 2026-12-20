@@ -1,0 +1,316 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-alert-cnpg-backups
+  namespace: monitoring
+  labels:
+    grafana_alert: "1"
+data:
+  rules.yaml: |
+    apiVersion: 1
+    groups:
+      - orgId: 1
+        name: cnpg-backups
+        folder: Backups
+        interval: 1m
+        rules:
+          - uid: 6b9d2f1a-3c4e-5f60-8a71-9b2c3d4e5f01
+            title: CNPG base backup overdue
+            condition: C
+            data:
+              - refId: A
+                datasourceUid: prometheus
+                relativeTimeRange:
+                  from: 300
+                  to: 0
+                model:
+                  datasource:
+                    type: prometheus
+                    uid: prometheus
+                  editorMode: code
+                  # Weekly base backups are scheduled on Fridays. Alert when any
+                  # CNPG cluster using the Barman plugin has gone 8 days without
+                  # a successful base backup.
+                  expr: 'time() - max by (namespace, cnpg_cluster) (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp)'
+                  instant: true
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  queryType: instant
+                  refId: A
+              - refId: C
+                datasourceUid: __expr__
+                relativeTimeRange:
+                  from: 300
+                  to: 0
+                model:
+                  conditions:
+                    - evaluator:
+                        params:
+                          - 691200
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                          - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                  datasource:
+                    type: __expr__
+                    uid: __expr__
+                  expression: A
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  refId: C
+                  type: threshold
+            labels:
+              severity: critical
+              component: cnpg-backups
+            annotations:
+              summary: "CNPG base backup overdue for {{ $labels.namespace }}/{{ $labels.cnpg_cluster }}"
+              description: "No successful CNPG base backup has been recorded for more than 8 days."
+            noDataState: Alerting
+            execErrState: Alerting
+            for: 1h
+            isPaused: false
+
+          - uid: 6b9d2f1a-3c4e-5f60-8a71-9b2c3d4e5f02
+            title: CNPG backup failed
+            condition: C
+            data:
+              - refId: A
+                datasourceUid: prometheus
+                relativeTimeRange:
+                  from: 3600
+                  to: 0
+                model:
+                  datasource:
+                    type: prometheus
+                    uid: prometheus
+                  editorMode: code
+                  expr: 'max by (namespace, cnpg_cluster) (barman_cloud_cloudnative_pg_io_last_failed_backup_timestamp) > bool max by (namespace, cnpg_cluster) (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp)'
+                  instant: true
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  queryType: instant
+                  refId: A
+              - refId: C
+                datasourceUid: __expr__
+                relativeTimeRange:
+                  from: 3600
+                  to: 0
+                model:
+                  conditions:
+                    - evaluator:
+                        params:
+                          - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                          - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                  datasource:
+                    type: __expr__
+                    uid: __expr__
+                  expression: A
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  refId: C
+                  type: threshold
+            labels:
+              severity: critical
+              component: cnpg-backups
+            annotations:
+              summary: "CNPG backup failed for {{ $labels.namespace }}/{{ $labels.cnpg_cluster }}"
+              description: "The most recent CNPG backup attempt failed after the last successful backup."
+            noDataState: OK
+            execErrState: Alerting
+            for: 5m
+            isPaused: false
+
+          - uid: 6b9d2f1a-3c4e-5f60-8a71-9b2c3d4e5f03
+            title: CNPG recovery window shrank
+            condition: C
+            data:
+              - refId: A
+                datasourceUid: prometheus
+                relativeTimeRange:
+                  from: 90000
+                  to: 0
+                model:
+                  datasource:
+                    type: prometheus
+                    uid: prometheus
+                  editorMode: code
+                  # Weekly base backups can move the recoverability point by
+                  # up to ~7 days. Alert if it jumps more than 8 days in 24h.
+                  # Require a non-zero value 24h ago to ignore initial bootstrap.
+                  expr: '(max by (namespace, cnpg_cluster) (barman_cloud_cloudnative_pg_io_first_recoverability_point) - max by (namespace, cnpg_cluster) (barman_cloud_cloudnative_pg_io_first_recoverability_point offset 24h)) and (max by (namespace, cnpg_cluster) (barman_cloud_cloudnative_pg_io_first_recoverability_point offset 24h) > 0)'
+                  instant: true
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  queryType: instant
+                  refId: A
+              - refId: C
+                datasourceUid: __expr__
+                relativeTimeRange:
+                  from: 90000
+                  to: 0
+                model:
+                  conditions:
+                    - evaluator:
+                        params:
+                          - 691200
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                          - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                  datasource:
+                    type: __expr__
+                    uid: __expr__
+                  expression: A
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  refId: C
+                  type: threshold
+            labels:
+              severity: warning
+              component: cnpg-backups
+            annotations:
+              summary: "CNPG recovery window shrank for {{ $labels.namespace }}/{{ $labels.cnpg_cluster }}"
+              description: "The earliest recoverability point moved forward by more than 8 days in 24 hours."
+            noDataState: OK
+            execErrState: Alerting
+            for: 1h
+            isPaused: false
+
+          - uid: 6b9d2f1a-3c4e-5f60-8a71-9b2c3d4e5f04
+            title: CNPG WAL archiving failed
+            condition: C
+            data:
+              - refId: A
+                datasourceUid: prometheus
+                relativeTimeRange:
+                  from: 300
+                  to: 0
+                model:
+                  datasource:
+                    type: prometheus
+                    uid: prometheus
+                  editorMode: code
+                  expr: '(max by (namespace, cnpg_cluster) (cnpg_pg_stat_archiver_last_failed_time) > bool max by (namespace, cnpg_cluster) (cnpg_pg_stat_archiver_last_archived_time)) and on (namespace, cnpg_cluster) max by (namespace, cnpg_cluster) (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp)'
+                  instant: true
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  queryType: instant
+                  refId: A
+              - refId: C
+                datasourceUid: __expr__
+                relativeTimeRange:
+                  from: 300
+                  to: 0
+                model:
+                  conditions:
+                    - evaluator:
+                        params:
+                          - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                          - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                  datasource:
+                    type: __expr__
+                    uid: __expr__
+                  expression: A
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  refId: C
+                  type: threshold
+            labels:
+              severity: critical
+              component: cnpg-backups
+            annotations:
+              summary: "CNPG WAL archiving failed for {{ $labels.namespace }}/{{ $labels.cnpg_cluster }}"
+              description: "PostgreSQL reports a failed WAL archiving attempt after the last successful archive."
+            noDataState: OK
+            execErrState: Alerting
+            for: 5m
+            isPaused: false
+
+          - uid: 6b9d2f1a-3c4e-5f60-8a71-9b2c3d4e5f05
+            title: CNPG WAL archive backlog
+            condition: C
+            data:
+              - refId: A
+                datasourceUid: prometheus
+                relativeTimeRange:
+                  from: 300
+                  to: 0
+                model:
+                  datasource:
+                    type: prometheus
+                    uid: prometheus
+                  editorMode: code
+                  expr: 'max by (namespace, cnpg_cluster) (cnpg_collector_pg_wal_archive_status{value="ready"}) and on (namespace, cnpg_cluster) max by (namespace, cnpg_cluster) (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp)'
+                  instant: true
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  queryType: instant
+                  refId: A
+              - refId: C
+                datasourceUid: __expr__
+                relativeTimeRange:
+                  from: 300
+                  to: 0
+                model:
+                  conditions:
+                    - evaluator:
+                        params:
+                          - 10
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                          - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                  datasource:
+                    type: __expr__
+                    uid: __expr__
+                  expression: A
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  refId: C
+                  type: threshold
+            labels:
+              severity: warning
+              component: cnpg-backups
+            annotations:
+              summary: "CNPG WAL archive backlog is growing for {{ $labels.namespace }}/{{ $labels.cnpg_cluster }}"
+              description: "More than 10 WAL segments are waiting to be archived."
+            noDataState: OK
+            execErrState: Alerting
+            for: 15m
+            isPaused: false
