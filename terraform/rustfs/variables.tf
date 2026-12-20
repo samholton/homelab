@@ -34,5 +34,8 @@ variable "cnpg_clusters" {
     paperless = {
       prefix = "paperless-pg"
     }
+    "mfp-immich" = {
+      prefix = "mfp-immich-pg"
+    }
   }
 }
