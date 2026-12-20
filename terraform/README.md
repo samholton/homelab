@@ -80,6 +80,7 @@ Create these local IAM users manually in RustFS Console with no policy attached
 - `cnpg-nextcloud`
 - `cnpg-openwebui`
 - `cnpg-paperless`
+- `cnpg-mfp-immich`
 
 Store each user's key only in the corresponding app's SOPS Kubernetes Secret,
 such as the Immich Barman secret. Terraform does not receive or store these
