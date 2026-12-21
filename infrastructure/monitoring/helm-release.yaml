@@ -68,6 +68,69 @@ spec:
       enabled: true
       defaultDashboardsTimezone: browser
       defaultDashboardsEnabled: true
+      # Fetch the official CrowdSec dashboards at pod startup into the Grafana
+      # provider directory (/tmp/dashboards) instead of committing their JSON.
+      extraInitContainers:
+        - name: fetch-crowdsec-dashboards
+          image: python:3.12-alpine
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            runAsNonRoot: true
+            runAsUser: 472
+            runAsGroup: 472
+            seccompProfile:
+              type: RuntimeDefault
+          env:
+            - name: PYTHONDONTWRITEBYTECODE
+              value: "1"
+            - name: HOME
+              value: /tmp
+          command: ["python3", "-c"]
+          args:
+            - |
+              import json
+              import os
+              import sys
+              import urllib.request
+
+              base = "https://raw.githubusercontent.com/crowdsecurity/grafana-dashboards/master/dashboards_v5/"
+              dashboards = {
+                  "crowdsec-overview.json": "Crowdsec%20Overview.json",
+                  "crowdsec-details.json": "Crowdsec%20Details%20per%20Machine.json",
+                  "lapi-metrics.json": "LAPI%20Metrics.json",
+              }
+              out_dir = "/tmp/dashboards/CrowdSec"
+              os.makedirs(out_dir, exist_ok=True)
+
+              def clean(value):
+                  if isinstance(value, dict):
+                      return {k: clean(v) for k, v in value.items() if k != "__inputs"}
+                  if isinstance(value, list):
+                      return [clean(v) for v in value]
+                  if isinstance(value, str):
+                      return value.replace("${DS_PROMETHEUS}", "prometheus").replace("IH0jqv6nz", "prometheus")
+                  return value
+
+              for dest, src in dashboards.items():
+                  try:
+                      req = urllib.request.Request(base + src, headers={"User-Agent": "homelab-grafana-init"})
+                      with urllib.request.urlopen(req, timeout=30) as response:
+                          data = clean(json.loads(response.read().decode("utf-8")))
+                      target = os.path.join(out_dir, dest)
+                      tmp = target + ".tmp"
+                      with open(tmp, "w", encoding="utf-8") as fh:
+                          json.dump(data, fh, indent=2)
+                      os.replace(tmp, target)
+                      print(f"fetched {dest}")
+                  except Exception as exc:
+                      print(f"WARN: failed to fetch {dest}: {exc}", file=sys.stderr)
+          volumeMounts:
+            - name: sc-dashboard-volume
+              mountPath: /tmp/dashboards
 
       admin:
         existingSecret: monitoring-secret
