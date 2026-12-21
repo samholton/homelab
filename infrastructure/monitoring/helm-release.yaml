@@ -89,6 +89,10 @@ spec:
               value: "1"
             - name: HOME
               value: /tmp
+            # Pinned commit; the customManager in .github/renovate.json tracks
+            # the digest of the upstream master branch.
+            - name: DASHBOARD_REF
+              value: "0d34f686930aab1f11562bdf664ffad60c567e39"
           command: ["python3", "-c"]
           args:
             - |
@@ -97,7 +101,16 @@ spec:
               import sys
               import urllib.request
 
-              base = "https://raw.githubusercontent.com/crowdsecurity/grafana-dashboards/master/dashboards_v5/"
+              ref = os.environ.get("DASHBOARD_REF", "")
+              if not ref:
+                  print("WARN: DASHBOARD_REF is not set", file=sys.stderr)
+                  raise SystemExit(0)
+
+              base = (
+                  "https://raw.githubusercontent.com/crowdsecurity/grafana-dashboards/"
+                  + ref
+                  + "/dashboards_v5/"
+              )
               dashboards = {
                   "crowdsec-overview.json": "Crowdsec%20Overview.json",
                   "crowdsec-details.json": "Crowdsec%20Details%20per%20Machine.json",
