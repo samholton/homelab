@@ -19,6 +19,15 @@ spec:
     gatewayClass:
       enabled: true
       name: traefik-external
+    experimental:
+      plugins:
+        crowdsec:
+          moduleName: github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin
+          version: v1.8.5
+    volumes:
+      - name: crowdsec-bouncer-key
+        mountPath: /etc/traefik/crowdsec
+        type: secret
     gateway:
       name: traefik-external
       gatewayClassName: traefik-external
@@ -92,6 +101,9 @@ spec:
       websecure:
         port: 8443
         exposedPort: 443
+        http:
+          middlewares:
+            - crowdsec-bouncer@kubernetescrd
         forwardedHeaders:
           trustedIPs:
             - 173.245.48.0/20
