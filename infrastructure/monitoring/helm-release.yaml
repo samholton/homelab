@@ -125,7 +125,11 @@ spec:
                   if isinstance(value, list):
                       return [clean(v) for v in value]
                   if isinstance(value, str):
-                      return value.replace("${DS_PROMETHEUS}", "prometheus").replace("IH0jqv6nz", "prometheus")
+                      return (
+                          value.replace("${DS_PROMETHEUS}", "prometheus")
+                          .replace("IH0jqv6nz", "prometheus")
+                          .replace("cs_bucket_created_total", "cs_bucket_instantiation_total")
+                      )
                   return value
 
               for dest, src in dashboards.items():
