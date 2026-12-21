@@ -56,6 +56,12 @@ spec:
         # The chart's LAPI startup script sets db_config.use_wal from USE_WAL.
         - name: USE_WAL
           value: "true"
+        # The LAPI startup script registers the Traefik bouncer from this key.
+        - name: BOUNCER_KEY_traefik
+          valueFrom:
+            secretKeyRef:
+              name: crowdsec-bouncer-key
+              key: BOUNCER_KEY_traefik
 
       # The LAPI doesn't run the agent's hub data download. Populate the data
       # PVC on startup so the CDN/crawler whitelist postoverflows and GeoIP
