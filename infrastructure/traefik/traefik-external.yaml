@@ -103,7 +103,7 @@ spec:
         exposedPort: 443
         http:
           middlewares:
-            - crowdsec-bouncer@kubernetescrd
+            - traefik-crowdsec-bouncer@kubernetescrd
         forwardedHeaders:
           trustedIPs:
             - 173.245.48.0/20
