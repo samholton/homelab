@@ -43,6 +43,18 @@
           "datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n.+/(?<currentValue>(v|\\d)[^/]+)"
         ],
         "datasourceTemplate": "{{#if datasource}}{{{datasource}}}{{else}}github-releases{{/if}}"
+      },
+      {
+        "customType": "regex",
+        "description": ["Track the pinned CrowdSec Grafana dashboards commit"],
+        "fileMatch": ["^infrastructure/monitoring/helm-release\\.yaml$"],
+        "matchStrings": [
+          "- name: DASHBOARD_REF\\n\\s+value: \"(?<currentDigest>[a-f0-9]{40})\""
+        ],
+        "currentValueTemplate": "master",
+        "depNameTemplate": "crowdsecurity/grafana-dashboards",
+        "packageNameTemplate": "https://github.com/crowdsecurity/grafana-dashboards",
+        "datasourceTemplate": "git-refs"
       }
     ]
   }
