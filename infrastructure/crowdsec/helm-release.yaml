@@ -52,6 +52,61 @@ spec:
           enabled: true
 
     lapi:
+      env:
+        # The chart's LAPI startup script sets db_config.use_wal from USE_WAL.
+        - name: USE_WAL
+          value: "true"
+
+      # The LAPI doesn't run the agent's hub data download. Populate the data
+      # PVC on startup so the CDN/crawler whitelist postoverflows and GeoIP
+      # enrichment load. Downloads are best-effort and refresh on every start.
+      extraInitContainers:
+        - name: fetch-crowdsec-data
+          image: curlimages/curl:8.24.0
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            privileged: false
+            runAsUser: 0
+            runAsGroup: 0
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 256Mi
+          command: ["sh", "-c"]
+          args:
+            - |
+              set -eu
+              cd /data
+
+              fetch() {
+                url="$1"
+                dest="$2"
+                tmp="${dest}.tmp"
+                if curl -fsSL --retry 3 --retry-delay 2 --connect-timeout 10 --max-time 600 "$url" -o "$tmp"; then
+                  mv "$tmp" "$dest"
+                else
+                  rm -f "$tmp"
+                  echo "WARN: failed to fetch ${dest} from ${url}" >&2
+                fi
+              }
+
+              fetch https://www.cloudflare.com/ips-v4 cloudflare_ips.txt
+              fetch https://www.cloudflare.com/ips-v6 cloudflare_ip6s.txt
+              fetch https://hub-data.crowdsec.net/whitelists/benign_bots/search_engine_crawlers/google_special_crawlers_ipv4.txt google_special_crawlers_ipv4.txt
+              fetch https://hub-data.crowdsec.net/whitelists/benign_bots/search_engine_crawlers/google_special_crawlers_ipv6.txt google_special_crawlers_ipv6.txt
+              fetch https://hub-data.crowdsec.net/whitelists/benign_bots/search_engine_crawlers/rdns_seo_bots.txt rdns_seo_bots.txt
+              fetch https://hub-data.crowdsec.net/whitelists/benign_bots/search_engine_crawlers/rnds_seo_bots.regex rdns_seo_bots.regex
+              fetch https://hub-data.crowdsec.net/whitelists/benign_bots/search_engine_crawlers/ip_seo_bots.txt ip_seo_bots.txt
+              fetch https://hub-data.crowdsec.net/mmdb_update/GeoLite2-City.mmdb GeoLite2-City.mmdb
+              fetch https://hub-data.crowdsec.net/mmdb_update/GeoLite2-ASN.mmdb GeoLite2-ASN.mmdb
+          volumeMounts:
+            - name: crowdsec-db
+              mountPath: /data
+              subPath: crowdsec
+
       # SQLite is fine for a homelab. Keep a single LAPI replica.
       replicas: 1
       resources:
