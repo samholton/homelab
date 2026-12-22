@@ -18,8 +18,9 @@ spec:
     defaultPodOptions:
       automountServiceAccountToken: false
       securityContext:
-        runAsUser: 1000
-        runAsGroup: 1000
+        # Tautulli's start.sh must start as root to usermod/chown /config and
+        # then drops to the tautulli user (uid 1000) via gosu. Do not pin
+        # runAsUser/runAsGroup here or the entrypoint fails with EPERM.
         fsGroup: 1000
         fsGroupChangePolicy: "OnRootMismatch"
     controllers:
