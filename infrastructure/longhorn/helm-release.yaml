@@ -24,6 +24,17 @@ spec:
       reclaimPolicy: Delete
       dataEngine: v1
       disableRevisionCounter: "true"
+    # Allow Prometheus to scrape Longhorn Manager metrics on TCP/9500. The
+    # chart's default restrictInternalTraffic policy otherwise blocks
+    # non-Longhorn pods from reaching the manager API/metrics port.
+    networkPolicies:
+      metricsScrapeSources:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: prometheus
     # -- Longhorn UI via Gateway API, protected by the Authentik forwardAuth Middleware
     httproute:
       enabled: true
