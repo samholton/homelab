@@ -61,7 +61,7 @@ spec:
       image:
         registry: registry-1.docker.io
         repository: bitnami/mariadb
-        tag: "latest@sha256:4a3b3ac91a209747e3f3c41d977fd26bdcd9aa835088c1e8797e4e1d4be5bbdd"
+        tag: "latest@sha256:b2520e465e76d7969c9c8482fa43bfc393fc517f118729dc8d8f73cdec5e4213"
       primary:
         persistence:
           storageClass: longhorn
