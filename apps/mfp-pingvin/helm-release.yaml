@@ -15,8 +15,85 @@ spec:
         namespace: flux-system
       interval: 1h
   values:
+    defaultPodOptions:
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
     controllers:
       main:
+        initContainers:
+          migrate-db:
+            image:
+              repository: stonith404/pingvin-share
+              tag: v1.13.0
+            command:
+              - sh
+              - -c
+            args:
+              - |
+                set -eu
+
+                DB=pingvin-share.db
+                OLD=/migrate/old
+                NEW=/migrate/new
+
+                mkdir -p "$NEW"
+
+                if [ -e "$NEW/$DB" ]; then
+                  echo "Database already present at $NEW/$DB; skipping migration."
+                  exit 0
+                fi
+
+                if [ ! -e "$OLD/$DB" ]; then
+                  echo "No existing database at $OLD/$DB; starting fresh."
+                  exit 0
+                fi
+
+                tmp="$NEW/.migration.$$"
+                rm -rf "$tmp"
+                mkdir -p "$tmp"
+
+                for suffix in "" "-wal" "-journal"; do
+                  src="$OLD/$DB$suffix"
+                  [ -e "$src" ] || continue
+                  echo "Copying $src"
+                  cp -a "$src" "$tmp/$DB$suffix"
+                done
+
+                if [ ! -s "$tmp/$DB" ]; then
+                  echo "ERROR: copied database is missing or empty" >&2
+                  exit 1
+                fi
+
+                if ! cmp -s "$OLD/$DB" "$tmp/$DB"; then
+                  echo "ERROR: database copy verification failed" >&2
+                  exit 1
+                fi
+
+                mv "$tmp"/* "$NEW"/
+                rmdir "$tmp"
+
+                chown -R 1000:1000 "$NEW"
+                chmod 750 "$NEW"
+                chmod 640 "$NEW/$DB"
+                for suffix in "-wal" "-journal"; do
+                  if [ -e "$NEW/$DB$suffix" ]; then
+                    chmod 640 "$NEW/$DB$suffix"
+                  fi
+                done
+
+                # Rename the old files so the stale copy cannot be reopened by
+                # accident after the cutover.
+                for suffix in "" "-wal" "-journal"; do
+                  src="$OLD/$DB$suffix"
+                  if [ -e "$src" ]; then
+                    mv "$src" "$src.migrated"
+                  fi
+                done
+
+                echo "Database migration complete."
+            securityContext:
+              runAsUser: 0
         containers:
           main:
             image:
@@ -24,6 +101,8 @@ spec:
               tag: v1.13.0
             env:
               TRUST_PROXY: "true"
+              DATA_DIRECTORY: /opt/app/backend/data
+              DATABASE_URL: "file:/opt/app/backend/db/pingvin-share.db?connection_limit=1"
     service:
       main:
         controller: main
@@ -48,3 +127,13 @@ spec:
           main:
             main:
               - path: /opt/app/backend/data
+            migrate-db:
+              - path: /migrate/old
+      db:
+        existingClaim: pingvin-db
+        advancedMounts:
+          main:
+            main:
+              - path: /opt/app/backend/db
+            migrate-db:
+              - path: /migrate/new
