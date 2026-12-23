@@ -70,7 +70,7 @@ spec:
       image:
         registry: registry-1.docker.io
         repository: bitnami/memcached
-        tag: "latest@sha256:986a9c719dbc6f8311f612d08adfda09bede49e8f3f22c62e9c5b013fc5136cb"
+        tag: "latest@sha256:cadf78711198c1150ca9b5235dc3eb4522a46e33de5d4625ae9119d3913b6d20"
       enabled: true
       service:
         port: 11211
