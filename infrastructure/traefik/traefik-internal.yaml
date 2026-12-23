@@ -14,6 +14,14 @@ spec:
         name: traefik
         namespace: flux-system
   values:
+    global:
+      # Silence Traefik's release-check log line, which CrowdSec's Traefik
+      # parser tries (and fails) to parse as an access log entry.
+      checkNewVersion: false
+      # Strip request headers whose names alias another header (e.g.
+      # X_Auth_User -> X-Auth-User) to prevent header spoofing on the
+      # backends behind this gateway.
+      aliasHeadersStrategy: delete
     commonLabels:
       gateway-instance: internal
     gatewayClass:
@@ -63,6 +71,10 @@ spec:
                   app.kubernetes.io/instance: traefik-internal-traefik
               topologyKey: kubernetes.io/hostname
     providers:
+      kubernetesCRD:
+        # Keep the existing legacy naming scheme; explicitly set it to
+        # silence Traefik's SafeNaming warning without changing router names.
+        safeNaming: false
       kubernetesIngress:
         enabled: true
         ingressClass: traefik-internal
@@ -70,7 +82,7 @@ spec:
           enabled: true
       kubernetesGateway:
         enabled: true
-        labelSelector: "gateway-instance=internal"
+        gatewayClass: traefik-internal
     ports:
       traefik:
         port: 8080
@@ -83,9 +95,26 @@ spec:
               to: websecure
               scheme: https
               permanent: true
+          encodedCharacters:
+            allowEncodedSlash: false
+            allowEncodedBackSlash: false
+            allowEncodedNullCharacter: false
+            allowEncodedSemicolon: false
+            allowEncodedPercent: false
+            allowEncodedQuestionMark: false
+            allowEncodedHash: false
       websecure:
         port: 8443
         exposedPort: 443
+        http:
+          encodedCharacters:
+            allowEncodedSlash: false
+            allowEncodedBackSlash: false
+            allowEncodedNullCharacter: false
+            allowEncodedSemicolon: false
+            allowEncodedPercent: false
+            allowEncodedQuestionMark: false
+            allowEncodedHash: false
         transport:
           respondingTimeouts:
             readTimeout: 600s
