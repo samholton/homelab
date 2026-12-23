@@ -327,15 +327,16 @@ spec:
       enabled: true
     kubeApiServer:
       enabled: true
-    # These control-plane components do not expose their metrics endpoints on
-    # the ports scraped by kube-prometheus-stack (10257/10259/2381), which
-    # leaves permanent down targets and false-positive alerts. Re-enable if
-    # the metrics bind addresses are configured later.
+    # kube-scheduler and kube-controller-manager do not expose their metrics
+    # endpoints on the ports scraped by kube-prometheus-stack (10257/10259),
+    # which leaves permanent down targets and false-positive alerts. Re-enable
+    # if their metrics bind addresses are configured later. etcd stays enabled
+    # now that its metrics listener is bound on 0.0.0.0:2381.
     kubeControllerManager:
       enabled: false
     kubeScheduler:
       enabled: false
     kubeEtcd:
-      enabled: false
+      enabled: true
     kubeProxy:
       enabled: false
