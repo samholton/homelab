@@ -15,6 +15,12 @@ spec:
         namespace: flux-system
       interval: 1h
   values:
+    # Bitnami only publishes rolling `latest` tags on Docker Hub; pin the
+    # currently running image digests and let Renovate bump them.
+    image:
+      registry: registry-1.docker.io
+      repository: bitnami/wordpress
+      tag: "latest@sha256:7366e2de7a0db585cbff6c410d56d85531c339d5adfb1845c0019bea4343ef87"
     wordpressUsername: colleen
     existingSecret: coffeepluskids-secret
     wordpressEmail: cmholton21@gmail.com
@@ -49,11 +55,19 @@ spec:
         - ReadWriteOnce
       size: 15Gi
     mariadb:
+      image:
+        registry: registry-1.docker.io
+        repository: bitnami/mariadb
+        tag: "latest@sha256:4a3b3ac91a209747e3f3c41d977fd26bdcd9aa835088c1e8797e4e1d4be5bbdd"
       primary:
         persistence:
           storageClass: longhorn
           size: 4Gi
     memcached:
+      image:
+        registry: registry-1.docker.io
+        repository: bitnami/memcached
+        tag: "latest@sha256:986a9c719dbc6f8311f612d08adfda09bede49e8f3f22c62e9c5b013fc5136cb"
       enabled: true
       service:
         port: 11211
