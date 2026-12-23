@@ -20,7 +20,7 @@ spec:
         containers:
           web:
             image:
-              repository: ghcr.io/hoarder-app/hoarder
+              repository: ghcr.io/karakeep-app/karakeep
               tag: 0.36.0
             env:
               MEILI_ADDR: http://hoarder-meilisearch:7700
@@ -36,17 +36,14 @@ spec:
         containers:
           chrome:
             image:
-              repository: gcr.io/zenika-hub/alpine-chrome
-              tag: 124
-            command:
-              - chromium-browser
-              - --headless
-              - --no-sandbox
+              repository: ghcr.io/karakeep-app/karakeep-chrome
+              tag: release
+            args:
               - --disable-gpu
               - --disable-dev-shm-usage
-              - --remote-debugging-address=0.0.0.0
-              - --remote-debugging-port=9222
               - --hide-scrollbars
+              - --disable-blink-features=AutomationControlled
+              - --window-size=1440,900
       meilisearch:
         containers:
           meilisearch:
