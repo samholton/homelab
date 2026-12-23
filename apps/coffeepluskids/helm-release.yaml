@@ -60,6 +60,9 @@ spec:
         repository: bitnami/mariadb
         tag: "latest@sha256:b2520e465e76d7969c9c8482fa43bfc393fc517f118729dc8d8f73cdec5e4213"
       primary:
+        # The WordPress chart defaults MariaDB to the micro preset; MariaDB 13
+        # needs more CPU headroom for reliable startup and probes.
+        resourcesPreset: small
         # MariaDB 13's mariadb-admin client takes longer than the chart's 1s
         # default under these CPU limits, causing probe timeouts and restarts.
         livenessProbe:
