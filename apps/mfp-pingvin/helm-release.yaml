@@ -24,8 +24,8 @@ spec:
         containers:
           main:
             image:
-              repository: stonith404/pingvin-share
-              tag: v1.13.0
+              repository: smp46/pingvin-share-x
+              tag: v2.3.0
             env:
               TRUST_PROXY: "true"
               DATA_DIRECTORY: /opt/app/backend/data
