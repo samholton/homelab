@@ -68,6 +68,9 @@ spec:
             - matchers:
                 - alertname = InfoInhibitor
               receiver: blackhole
+            - matchers:
+                - severity = info
+              receiver: blackhole
         receivers:
           - name: blackhole
           - name: discord
