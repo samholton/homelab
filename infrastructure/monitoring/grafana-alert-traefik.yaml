@@ -144,7 +144,7 @@ data:
                     type: prometheus
                     uid: prometheus
                   editorMode: code
-                  expr: 'certmanager_certificate_expiration_time_seconds - time()'
+                  expr: 'certmanager_certificate_expiration_timestamp_seconds - time()'
                   instant: true
                   intervalMs: 1000
                   maxDataPoints: 43200

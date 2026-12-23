@@ -46,6 +46,10 @@ spec:
               resources:
                 requests:
                   storage: 2Gi
+        # Mount the Discord webhook URL so Alertmanager can read it from a
+        # file instead of storing it in the Helm values.
+        secrets:
+          - discord-webhook
       config:
         global:
           resolve_timeout: 5m
@@ -55,14 +59,30 @@ spec:
             - alertname
           group_interval: 5m
           group_wait: 30s
-          receiver: blackhole
+          receiver: discord
           repeat_interval: 12h
           routes:
             - matchers:
                 - alertname = Watchdog
               receiver: blackhole
+            - matchers:
+                - alertname = InfoInhibitor
+              receiver: blackhole
         receivers:
           - name: blackhole
+          - name: discord
+            webhook_configs:
+              # Discord webhooks expect their own JSON payload, so use the
+              # webhook receiver's custom payload template.
+              - url_file: /etc/alertmanager/secrets/discord-webhook/address
+                send_resolved: true
+                max_alerts: 5
+                payload:
+                  username: Alertmanager
+                  content: |
+                    **{{ .Status | toUpper }}** {{ .CommonLabels.alertname }}
+                    {{ range .Alerts }}- {{ if .Labels.namespace }}{{ .Labels.namespace }}/{{ end }}{{ if .Labels.pod }}{{ .Labels.pod }}{{ else if .Labels.instance }}{{ .Labels.instance }}{{ end }}: {{ .Annotations.summary }}
+                    {{ end }}
 
     grafana:
       enabled: true
@@ -304,11 +324,15 @@ spec:
       enabled: true
     kubeApiServer:
       enabled: true
+    # These control-plane components do not expose their metrics endpoints on
+    # the ports scraped by kube-prometheus-stack (10257/10259/2381), which
+    # leaves permanent down targets and false-positive alerts. Re-enable if
+    # the metrics bind addresses are configured later.
     kubeControllerManager:
-      enabled: true
+      enabled: false
     kubeScheduler:
-      enabled: true
+      enabled: false
     kubeEtcd:
-      enabled: true
+      enabled: false
     kubeProxy:
       enabled: false
