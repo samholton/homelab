@@ -20,7 +20,7 @@ spec:
     image:
       registry: registry-1.docker.io
       repository: bitnami/wordpress
-      tag: "latest@sha256:7366e2de7a0db585cbff6c410d56d85531c339d5adfb1845c0019bea4343ef87"
+      tag: "latest@sha256:d9c20f162561c469ac1509400eb3a44bee7f2d4732dfdce36957ae3e80c9288e"
     wordpressUsername: colleen
     existingSecret: coffeepluskids-secret
     wordpressEmail: cmholton21@gmail.com
