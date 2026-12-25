@@ -1,0 +1,145 @@
+# Water leak alerts, migrated from the Node-RED "Leak Sensors" flow.
+# Repeated reminders stop when the sensor clears or after 4 hours.
+
+notify:
+  - platform: group
+    name: Adults
+    services:
+      - action: mobile_app_colleens_iphone
+      - action: mobile_app_sm_s921u1
+
+automation:
+  - id: leak_kitchen_sink_alert
+    alias: Leak - Kitchen sink
+    description: Notify and announce while the kitchen sink leak sensor is wet.
+    mode: restart
+    trigger:
+      - platform: state
+        entity_id: binary_sensor.ls_kitchen_sink_water_leak_detected
+        to: "on"
+      - platform: state
+        entity_id: binary_sensor.ls_kitchen_sink_water_leak_detected
+        from: "on"
+    condition:
+      - condition: state
+        entity_id: binary_sensor.ls_kitchen_sink_water_leak_detected
+        state: "on"
+    action:
+      - repeat:
+          while:
+            - condition: state
+              entity_id: binary_sensor.ls_kitchen_sink_water_leak_detected
+              state: "on"
+            - condition: template
+              value_template: >-
+                {{ (as_timestamp(now()) - as_timestamp(trigger.to_state.last_changed)) < 14400 }}
+          sequence:
+            - service: notify.adults
+              data:
+                title: Leak Detected
+                message: Kitchen Sink
+            - parallel:
+                - service: tts.speak
+                  target:
+                    entity_id: tts.google_translate_en_com
+                  data:
+                    media_player_entity_id: media_player.kitchen_speaker
+                    message: "Warning! Water detected under kitchen sink!"
+                - service: tts.speak
+                  target:
+                    entity_id: tts.google_translate_en_com
+                  data:
+                    media_player_entity_id: media_player.master_bedroom
+                    message: "Warning! Water detected under kitchen sink!"
+            - delay:
+                seconds: 30
+
+  - id: leak_master_toilet_alert
+    alias: Leak - Master toilet
+    description: Notify and announce while the master toilet leak sensor is wet.
+    mode: restart
+    trigger:
+      - platform: state
+        entity_id: binary_sensor.ls_master_toilet_water_leak_detected
+        to: "on"
+      - platform: state
+        entity_id: binary_sensor.ls_master_toilet_water_leak_detected
+        from: "on"
+    condition:
+      - condition: state
+        entity_id: binary_sensor.ls_master_toilet_water_leak_detected
+        state: "on"
+    action:
+      - repeat:
+          while:
+            - condition: state
+              entity_id: binary_sensor.ls_master_toilet_water_leak_detected
+              state: "on"
+            - condition: template
+              value_template: >-
+                {{ (as_timestamp(now()) - as_timestamp(trigger.to_state.last_changed)) < 14400 }}
+          sequence:
+            - service: notify.adults
+              data:
+                title: Leak Detected
+                message: Master toilet
+            - parallel:
+                - service: tts.speak
+                  target:
+                    entity_id: tts.google_translate_en_com
+                  data:
+                    media_player_entity_id: media_player.kitchen_speaker
+                    message: "Warning! Water detected near master toilet!"
+                - service: tts.speak
+                  target:
+                    entity_id: tts.google_translate_en_com
+                  data:
+                    media_player_entity_id: media_player.master_bedroom
+                    message: "Warning! Water detected near master toilet!"
+            - delay:
+                seconds: 30
+
+  - id: leak_basement_alert
+    alias: Leak - Basement laundry
+    description: Notify and announce while the basement laundry leak sensor is wet.
+    mode: restart
+    trigger:
+      - platform: state
+        entity_id: binary_sensor.ls_basement_water_leak_detected
+        to: "on"
+      - platform: state
+        entity_id: binary_sensor.ls_basement_water_leak_detected
+        from: "on"
+    condition:
+      - condition: state
+        entity_id: binary_sensor.ls_basement_water_leak_detected
+        state: "on"
+    action:
+      - repeat:
+          while:
+            - condition: state
+              entity_id: binary_sensor.ls_basement_water_leak_detected
+              state: "on"
+            - condition: template
+              value_template: >-
+                {{ (as_timestamp(now()) - as_timestamp(trigger.to_state.last_changed)) < 14400 }}
+          sequence:
+            - service: notify.adults
+              data:
+                title: Leak Detected
+                message: Unfinished basement laundry
+            - parallel:
+                - service: tts.speak
+                  target:
+                    entity_id: tts.google_translate_en_com
+                  data:
+                    media_player_entity_id: media_player.kitchen_speaker
+                    message: "Warning! Water detected in unfinished basement"
+                - service: tts.speak
+                  target:
+                    entity_id: tts.google_translate_en_com
+                  data:
+                    media_player_entity_id: media_player.master_bedroom
+                    message: "Warning! Water detected in unfinished basement"
+            - delay:
+                seconds: 30

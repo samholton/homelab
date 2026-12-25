@@ -33,7 +33,9 @@ spec:
       internal:
         controller: main
         type: LoadBalancer
-        loadBalancerIP: 192.168.2.11
+        # Routed VIP in the kube-vip BGP range. Keep Home Assistant's internal
+        # URL (Settings -> System -> Network -> Internal URL) in sync with this.
+        loadBalancerIP: 192.168.100.11
         ports:
           http:
             port: 8123
