@@ -1,0 +1,90 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: transmute
+  namespace: transmute
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: app-template
+      version: 5.4.0
+      sourceRef:
+        kind: HelmRepository
+        name: bjw-s
+        namespace: flux-system
+      interval: 1h
+  values:
+    defaultPodOptions:
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+    controllers:
+      main:
+        containers:
+          main:
+            image:
+              repository: ghcr.io/transmute-app/transmute
+              tag: v2.5.0
+            env:
+              APP_URL: https://transmute.samholton.com
+              ALLOW_UNAUTHENTICATED: "false"
+              OIDC_ISSUER_URL: https://authentik.samholton.com/application/o/transmute/
+              OIDC_DISPLAY_NAME: Holton Cloud
+              OIDC_AUTO_CREATE_USERS: "true"
+              OIDC_AUTO_LAUNCH: "true"
+            envFrom:
+              - secret: transmute-secret
+            probes:
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/health/ready
+                    port: 3313
+                  initialDelaySeconds: 20
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+                  failureThreshold: 6
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/health/live
+                    port: 3313
+                  initialDelaySeconds: 30
+                  periodSeconds: 15
+                  timeoutSeconds: 5
+                  failureThreshold: 5
+            resources:
+              requests:
+                cpu: 250m
+                memory: 512Mi
+              limits:
+                memory: 4Gi
+    service:
+      main:
+        controller: main
+        ports:
+          http:
+            port: 3313
+    route:
+      main:
+        hostnames:
+          - transmute.samholton.com
+        parentRefs:
+          - name: traefik-external
+            namespace: traefik
+        rules:
+          - backendRefs:
+              - identifier: main
+                port: http
+    persistence:
+      data:
+        existingClaim: transmute-data
+        globalMounts:
+          - path: /app/data
