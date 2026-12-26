@@ -11,7 +11,7 @@ data:
     groups:
       - orgId: 1
         name: vaultwarden
-        folder: Security
+        folder: Alerts
         interval: 1m
         rules:
           - uid: cd83165a-bd5d-4368-88df-4125b8925707

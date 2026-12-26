@@ -11,7 +11,7 @@ data:
     groups:
       - orgId: 1
         name: traefik
-        folder: Infrastructure
+        folder: Alerts
         interval: 1m
         rules:
           - uid: 2f2f7f3a-5c4b-4c1e-9a5d-6b7c8d9e0f1a

@@ -6,6 +6,7 @@ metadata:
   labels:
     grafana_dashboard: "1"
   annotations:
+    k8s-sidecar-target-directory: Storage
     longhorn-dashboard-source: https://grafana.com/grafana/dashboards/16888-longhorn-monitoring/
 data:
   longhorn-dashboard.json: |
@@ -3430,7 +3431,7 @@ data:
           "id": 119,
           "panels": [
             {
-              "description": "Grafana-managed Longhorn alerts (folder: Storage) and any datasource-managed alerts whose name contains Longhorn.",
+              "description": "Grafana-managed Longhorn alerts (folder: Alerts) and any datasource-managed alerts whose name contains Longhorn.",
               "gridPos": {
                 "h": 13,
                 "w": 24,

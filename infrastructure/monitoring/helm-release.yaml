@@ -139,7 +139,7 @@ spec:
                   "crowdsec-details.json": "Crowdsec%20Details%20per%20Machine.json",
                   "lapi-metrics.json": "LAPI%20Metrics.json",
               }
-              out_dir = "/tmp/dashboards/CrowdSec"
+              out_dir = "/tmp/dashboards/Security"
               os.makedirs(out_dir, exist_ok=True)
 
               def clean(value):

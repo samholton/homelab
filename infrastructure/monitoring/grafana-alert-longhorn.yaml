@@ -11,7 +11,7 @@ data:
     groups:
       - orgId: 1
         name: longhorn
-        folder: Storage
+        folder: Alerts
         interval: 1m
         rules:
           - uid: bcbd0bea-731f-4694-bdf7-0c9ba05dc7af
