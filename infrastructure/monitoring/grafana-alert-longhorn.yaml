@@ -1,0 +1,440 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-alert-longhorn
+  namespace: monitoring
+  labels:
+    grafana_alert: "1"
+data:
+  rules.yaml: |
+    apiVersion: 1
+    groups:
+      - orgId: 1
+        name: longhorn
+        folder: Storage
+        interval: 1m
+        rules:
+          - uid: bcbd0bea-731f-4694-bdf7-0c9ba05dc7af
+            title: Longhorn disk usage high
+            condition: C
+            data:
+              - refId: A
+                datasourceUid: prometheus
+                relativeTimeRange:
+                  from: 600
+                  to: 0
+                model:
+                  datasource:
+                    type: prometheus
+                    uid: prometheus
+                  editorMode: code
+                  # Longhorn disk usage is the physical space consumed on the
+                  # node disk backing the Longhorn replicas. This is separate
+                  # from the filesystem usage inside a PVC, which is covered by
+                  # kubelet_volume_stats_* and KubePersistentVolumeFillingUp.
+                  expr: 'longhorn_disk_usage_bytes / longhorn_disk_capacity_bytes'
+                  instant: true
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  queryType: instant
+                  refId: A
+              - refId: C
+                datasourceUid: __expr__
+                relativeTimeRange:
+                  from: 600
+                  to: 0
+                model:
+                  conditions:
+                    - evaluator:
+                        params:
+                          - 0.8
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                          - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                  datasource:
+                    type: __expr__
+                    uid: __expr__
+                  expression: A
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  refId: C
+                  type: threshold
+            labels:
+              severity: warning
+              component: longhorn
+            annotations:
+              summary: "Longhorn disk usage high on {{ $labels.node }} ({{ $labels.disk }})"
+              description: "Longhorn disk {{ $labels.disk }} on node {{ $labels.node }} is more than 80% used."
+            noDataState: OK
+            execErrState: Alerting
+            for: 10m
+            isPaused: false
+
+          - uid: da6f9e24-86d7-4cd5-8c30-27174865822c
+            title: Longhorn disk usage critical
+            condition: C
+            data:
+              - refId: A
+                datasourceUid: prometheus
+                relativeTimeRange:
+                  from: 300
+                  to: 0
+                model:
+                  datasource:
+                    type: prometheus
+                    uid: prometheus
+                  editorMode: code
+                  expr: 'longhorn_disk_usage_bytes / longhorn_disk_capacity_bytes'
+                  instant: true
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  queryType: instant
+                  refId: A
+              - refId: C
+                datasourceUid: __expr__
+                relativeTimeRange:
+                  from: 300
+                  to: 0
+                model:
+                  conditions:
+                    - evaluator:
+                        params:
+                          - 0.9
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                          - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                  datasource:
+                    type: __expr__
+                    uid: __expr__
+                  expression: A
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  refId: C
+                  type: threshold
+            labels:
+              severity: critical
+              component: longhorn
+            annotations:
+              summary: "Longhorn disk usage critical on {{ $labels.node }} ({{ $labels.disk }})"
+              description: "Longhorn disk {{ $labels.disk }} on node {{ $labels.node }} is more than 90% used."
+            noDataState: OK
+            execErrState: Alerting
+            for: 5m
+            isPaused: false
+
+          - uid: 5d479f61-76c2-44ee-9ce9-b59dacc6c52c
+            title: Longhorn volume degraded
+            condition: C
+            data:
+              - refId: A
+                datasourceUid: prometheus
+                relativeTimeRange:
+                  from: 300
+                  to: 0
+                model:
+                  datasource:
+                    type: prometheus
+                    uid: prometheus
+                  editorMode: code
+                  # Longhorn >= 1.11 exposes robustness as one series per state
+                  # with a 0/1 value. Only alert on degraded/faulted so detached
+                  # volumes (reported as unknown) do not page.
+                  expr: 'longhorn_volume_robustness{state="degraded"} == 1'
+                  instant: true
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  queryType: instant
+                  refId: A
+              - refId: C
+                datasourceUid: __expr__
+                relativeTimeRange:
+                  from: 300
+                  to: 0
+                model:
+                  conditions:
+                    - evaluator:
+                        params:
+                          - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                          - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                  datasource:
+                    type: __expr__
+                    uid: __expr__
+                  expression: A
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  refId: C
+                  type: threshold
+            labels:
+              severity: warning
+              component: longhorn
+            annotations:
+              summary: "Longhorn volume degraded: {{ $labels.pvc_namespace }}/{{ $labels.pvc }}"
+              description: "Volume {{ $labels.volume }} is degraded; one or more replicas are missing or rebuilding."
+            noDataState: OK
+            execErrState: Alerting
+            for: 5m
+            isPaused: false
+
+          - uid: 7251ec82-99f3-43bb-824d-9ad27f7ddfc6
+            title: Longhorn volume faulted
+            condition: C
+            data:
+              - refId: A
+                datasourceUid: prometheus
+                relativeTimeRange:
+                  from: 300
+                  to: 0
+                model:
+                  datasource:
+                    type: prometheus
+                    uid: prometheus
+                  editorMode: code
+                  expr: 'longhorn_volume_robustness{state="faulted"} == 1'
+                  instant: true
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  queryType: instant
+                  refId: A
+              - refId: C
+                datasourceUid: __expr__
+                relativeTimeRange:
+                  from: 300
+                  to: 0
+                model:
+                  conditions:
+                    - evaluator:
+                        params:
+                          - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                          - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                  datasource:
+                    type: __expr__
+                    uid: __expr__
+                  expression: A
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  refId: C
+                  type: threshold
+            labels:
+              severity: critical
+              component: longhorn
+            annotations:
+              summary: "Longhorn volume faulted: {{ $labels.pvc_namespace }}/{{ $labels.pvc }}"
+              description: "Volume {{ $labels.volume }} is faulted; all replicas are unavailable."
+            noDataState: OK
+            execErrState: Alerting
+            for: 1m
+            isPaused: false
+
+          - uid: 8758f8c9-65a6-41c2-9241-098789d2d026
+            title: Longhorn backup failed
+            condition: C
+            data:
+              - refId: A
+                datasourceUid: prometheus
+                relativeTimeRange:
+                  from: 900
+                  to: 0
+                model:
+                  datasource:
+                    type: prometheus
+                    uid: prometheus
+                  editorMode: code
+                  # longhorn_backup_state: 0=New, 1=Pending, 2=InProgress,
+                  # 3=Completed, 4=Error, 5=Unknown.
+                  expr: 'longhorn_backup_state == 4'
+                  instant: true
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  queryType: instant
+                  refId: A
+              - refId: C
+                datasourceUid: __expr__
+                relativeTimeRange:
+                  from: 900
+                  to: 0
+                model:
+                  conditions:
+                    - evaluator:
+                        params:
+                          - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                          - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                  datasource:
+                    type: __expr__
+                    uid: __expr__
+                  expression: A
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  refId: C
+                  type: threshold
+            labels:
+              severity: critical
+              component: longhorn
+            annotations:
+              summary: "Longhorn backup failed for volume {{ $labels.volume }}"
+              description: "Backup {{ $labels.backup }} ({{ $labels.recurring_job }}) is in the Error state."
+            noDataState: OK
+            execErrState: Alerting
+            for: 15m
+            isPaused: false
+
+          - uid: 68a180aa-30df-464e-a944-4f5adb263dc7
+            title: Longhorn backup overdue
+            condition: C
+            data:
+              - refId: A
+                datasourceUid: prometheus
+                relativeTimeRange:
+                  from: 1800
+                  to: 0
+                model:
+                  datasource:
+                    type: prometheus
+                    uid: prometheus
+                  editorMode: code
+                  # daily-backup runs at 05:00; allow 36h before alerting.
+                  # A lastBackupAt of 0 (never backed up) yields ~time() and
+                  # therefore also triggers. Detached volumes are excluded.
+                  expr: '(time() - longhorn_volume_last_backup_at) and on(volume) (longhorn_volume_state{state="attached"} == 1)'
+                  instant: true
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  queryType: instant
+                  refId: A
+              - refId: C
+                datasourceUid: __expr__
+                relativeTimeRange:
+                  from: 1800
+                  to: 0
+                model:
+                  conditions:
+                    - evaluator:
+                        params:
+                          - 129600
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                          - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                  datasource:
+                    type: __expr__
+                    uid: __expr__
+                  expression: A
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  refId: C
+                  type: threshold
+            labels:
+              severity: warning
+              component: longhorn
+            annotations:
+              summary: "Longhorn backup overdue for {{ $labels.pvc_namespace }}/{{ $labels.pvc }}"
+              description: "No successful Longhorn backup for volume {{ $labels.volume }} in more than 36 hours."
+            noDataState: OK
+            execErrState: Alerting
+            for: 30m
+            isPaused: false
+
+          - uid: 2ef7f417-0369-412b-aebe-04c42d01b00a
+            title: Longhorn backup target unavailable
+            condition: C
+            data:
+              - refId: A
+                datasourceUid: prometheus
+                relativeTimeRange:
+                  from: 600
+                  to: 0
+                model:
+                  datasource:
+                    type: prometheus
+                    uid: prometheus
+                  editorMode: code
+                  expr: 'longhorn_backup_target_status{condition="unavailable"} == 1'
+                  instant: true
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  queryType: instant
+                  refId: A
+              - refId: C
+                datasourceUid: __expr__
+                relativeTimeRange:
+                  from: 600
+                  to: 0
+                model:
+                  conditions:
+                    - evaluator:
+                        params:
+                          - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                          - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                  datasource:
+                    type: __expr__
+                    uid: __expr__
+                  expression: A
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  refId: C
+                  type: threshold
+            labels:
+              severity: critical
+              component: longhorn
+            annotations:
+              summary: "Longhorn backup target unavailable: {{ $labels.backup_target }}"
+              description: "Longhorn reports backup target {{ $labels.backup_target }} as unavailable."
+            noDataState: OK
+            execErrState: Alerting
+            for: 10m
+            isPaused: false
