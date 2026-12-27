@@ -154,10 +154,10 @@ sops edit terraform/ucg/terraform.secret.yaml
 
 Required values:
 
-- `UNIFI_API` — controller URL (e.g. `https://192.168.2.1`)
+- `UNIFI_API` — use the trusted hostname `https://unifi.samholton.com` (the
+  bare-IP certificate has no IP SAN, so TLS verification fails against it)
 - `UNIFI_USERNAME` / `UNIFI_PASSWORD` — a UniFi Network **Full Admin** account
   (limited roles receive `403 Forbidden` on firewall writes)
-- `UNIFI_INSECURE` — `true` for a self-signed controller certificate
 
 The S3 state-backend keys come from `terraform/shared/state.secret.yaml`.
 

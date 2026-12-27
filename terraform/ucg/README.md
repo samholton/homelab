@@ -41,9 +41,9 @@ firewall policies through the local API returns `403 Forbidden` for limited role
 
    Required values:
 
-   - `UNIFI_API` — e.g. `https://192.168.2.1`
+   - `UNIFI_API` — use the trusted hostname `https://unifi.samholton.com` so TLS
+     verification works (the bare `192.168.2.1` certificate has no IP SAN)
    - `UNIFI_USERNAME` / `UNIFI_PASSWORD` — the Full Admin UniFi Network account
-   - `UNIFI_INSECURE` — `true` when the controller uses a self-signed certificate
 
    The S3 state-backend credentials (`AWS_ACCESS_KEY_ID` /
    `AWS_SECRET_ACCESS_KEY`) are shared with the other stacks in
