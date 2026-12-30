@@ -163,9 +163,9 @@ resource "unifi_firewall_policy" "allow_ntp_for_all_internal_to_internal" {
   destination = {
     zone_id            = data.unifi_firewall_zone.internal.id
     matching_target    = "IP"
-    ip_group_id        = unifi_firewall_group.gateway.id
+    ip_group_id        = unifi_firewall_group.this["gateway"].id
     port_matching_type = "OBJECT"
-    port_group_id      = unifi_firewall_group.ntp_port.id
+    port_group_id      = unifi_firewall_group.this["ntp_port"].id
   }
 }
 
@@ -184,9 +184,9 @@ resource "unifi_firewall_policy" "allow_ntp_for_all_internal_to_hotspot" {
   destination = {
     zone_id            = data.unifi_firewall_zone.hotspot.id
     matching_target    = "IP"
-    ip_group_id        = unifi_firewall_group.gateway.id
+    ip_group_id        = unifi_firewall_group.this["gateway"].id
     port_matching_type = "OBJECT"
-    port_group_id      = unifi_firewall_group.ntp_port.id
+    port_group_id      = unifi_firewall_group.this["ntp_port"].id
   }
 }
 
@@ -205,93 +205,9 @@ resource "unifi_firewall_policy" "allow_ntp_for_all_internal_to_vpn" {
   destination = {
     zone_id            = data.unifi_firewall_zone.vpn.id
     matching_target    = "IP"
-    ip_group_id        = unifi_firewall_group.gateway.id
+    ip_group_id        = unifi_firewall_group.this["gateway"].id
     port_matching_type = "OBJECT"
-    port_group_id      = unifi_firewall_group.ntp_port.id
-  }
-}
-
-resource "unifi_firewall_policy" "allow_mqtt_from_all_internal_to_internal" {
-  name       = "allow mqtt from all"
-  action     = "ALLOW"
-  protocol   = "all"
-  enabled    = true
-  ip_version = "IPV4"
-
-  source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
-    matching_target = "ANY"
-  }
-
-  destination = {
-    zone_id            = data.unifi_firewall_zone.internal.id
-    matching_target    = "IP"
-    ip_group_id        = unifi_firewall_group.mqtt_broker.id
-    port_matching_type = "OBJECT"
-    port_group_id      = unifi_firewall_group.mqtt_port.id
-  }
-}
-
-resource "unifi_firewall_policy" "allow_mqtt_from_all_internal_to_hotspot" {
-  name       = "allow mqtt from all"
-  action     = "ALLOW"
-  protocol   = "all"
-  enabled    = true
-  ip_version = "IPV4"
-
-  source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
-    matching_target = "ANY"
-  }
-
-  destination = {
-    zone_id            = data.unifi_firewall_zone.hotspot.id
-    matching_target    = "IP"
-    ip_group_id        = unifi_firewall_group.mqtt_broker.id
-    port_matching_type = "OBJECT"
-    port_group_id      = unifi_firewall_group.mqtt_port.id
-  }
-}
-
-resource "unifi_firewall_policy" "allow_mqtt_from_all_internal_to_external" {
-  name       = "allow mqtt from all"
-  action     = "ALLOW"
-  protocol   = "all"
-  enabled    = true
-  ip_version = "IPV4"
-
-  source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
-    matching_target = "ANY"
-  }
-
-  destination = {
-    zone_id            = data.unifi_firewall_zone.external.id
-    matching_target    = "IP"
-    ip_group_id        = unifi_firewall_group.mqtt_broker.id
-    port_matching_type = "OBJECT"
-    port_group_id      = unifi_firewall_group.mqtt_port.id
-  }
-}
-
-resource "unifi_firewall_policy" "allow_mqtt_from_all_internal_to_vpn" {
-  name       = "allow mqtt from all"
-  action     = "ALLOW"
-  protocol   = "all"
-  enabled    = true
-  ip_version = "IPV4"
-
-  source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
-    matching_target = "ANY"
-  }
-
-  destination = {
-    zone_id            = data.unifi_firewall_zone.vpn.id
-    matching_target    = "IP"
-    ip_group_id        = unifi_firewall_group.mqtt_broker.id
-    port_matching_type = "OBJECT"
-    port_group_id      = unifi_firewall_group.mqtt_port.id
+    port_group_id      = unifi_firewall_group.this["ntp_port"].id
   }
 }
 
@@ -310,9 +226,9 @@ resource "unifi_firewall_policy" "allow_vpn_from_all_internal_to_internal" {
   destination = {
     zone_id            = data.unifi_firewall_zone.internal.id
     matching_target    = "IP"
-    ip_group_id        = unifi_firewall_group.openvpn_server.id
+    ip_group_id        = unifi_firewall_group.this["openvpn_server"].id
     port_matching_type = "OBJECT"
-    port_group_id      = unifi_firewall_group.openvpn_port.id
+    port_group_id      = unifi_firewall_group.this["openvpn_port"].id
   }
 }
 
@@ -331,9 +247,9 @@ resource "unifi_firewall_policy" "allow_vpn_from_all_internal_to_hotspot" {
   destination = {
     zone_id            = data.unifi_firewall_zone.hotspot.id
     matching_target    = "IP"
-    ip_group_id        = unifi_firewall_group.openvpn_server.id
+    ip_group_id        = unifi_firewall_group.this["openvpn_server"].id
     port_matching_type = "OBJECT"
-    port_group_id      = unifi_firewall_group.openvpn_port.id
+    port_group_id      = unifi_firewall_group.this["openvpn_port"].id
   }
 }
 
@@ -352,9 +268,9 @@ resource "unifi_firewall_policy" "allow_vpn_from_all_internal_to_external" {
   destination = {
     zone_id            = data.unifi_firewall_zone.external.id
     matching_target    = "IP"
-    ip_group_id        = unifi_firewall_group.openvpn_server.id
+    ip_group_id        = unifi_firewall_group.this["openvpn_server"].id
     port_matching_type = "OBJECT"
-    port_group_id      = unifi_firewall_group.openvpn_port.id
+    port_group_id      = unifi_firewall_group.this["openvpn_port"].id
   }
 }
 
@@ -373,88 +289,9 @@ resource "unifi_firewall_policy" "allow_vpn_from_all_internal_to_vpn" {
   destination = {
     zone_id            = data.unifi_firewall_zone.vpn.id
     matching_target    = "IP"
-    ip_group_id        = unifi_firewall_group.openvpn_server.id
+    ip_group_id        = unifi_firewall_group.this["openvpn_server"].id
     port_matching_type = "OBJECT"
-    port_group_id      = unifi_firewall_group.openvpn_port.id
-  }
-}
-
-resource "unifi_firewall_policy" "allow_guest_to_internal_k8s_ingress_internal_to_internal" {
-  name       = "Allow Guest to Internal K8S Ingress"
-  action     = "ALLOW"
-  protocol   = "all"
-  enabled    = true
-  ip_version = "IPV4"
-
-  source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
-    matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.guest.id]
-  }
-
-  destination = {
-    zone_id         = data.unifi_firewall_zone.internal.id
-    matching_target = "IP"
-    ips             = ["192.168.100.8", "192.168.100.18"]
-  }
-}
-
-resource "unifi_firewall_policy" "allow_guest_to_internal_k8s_ingress_internal_to_hotspot" {
-  name       = "Allow Guest to Internal K8S Ingress"
-  action     = "ALLOW"
-  protocol   = "all"
-  enabled    = true
-  ip_version = "IPV4"
-
-  source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
-    matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.guest.id]
-  }
-
-  destination = {
-    zone_id         = data.unifi_firewall_zone.hotspot.id
-    matching_target = "IP"
-    ips             = ["192.168.100.8", "192.168.100.18"]
-  }
-}
-
-resource "unifi_firewall_policy" "allow_internal_k8s_ingress_internal_to_external" {
-  name       = "Allow Internal K8S Ingress"
-  action     = "ALLOW"
-  protocol   = "all"
-  enabled    = true
-  ip_version = "IPV4"
-
-  source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
-    matching_target = "ANY"
-  }
-
-  destination = {
-    zone_id         = data.unifi_firewall_zone.external.id
-    matching_target = "IP"
-    ips             = ["192.168.100.8", "192.168.100.18"]
-  }
-}
-
-resource "unifi_firewall_policy" "allow_guest_to_internal_k8s_ingress_internal_to_vpn" {
-  name       = "Allow Guest to Internal K8S Ingress"
-  action     = "ALLOW"
-  protocol   = "all"
-  enabled    = true
-  ip_version = "IPV4"
-
-  source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
-    matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.guest.id]
-  }
-
-  destination = {
-    zone_id         = data.unifi_firewall_zone.vpn.id
-    matching_target = "IP"
-    ips             = ["192.168.100.8", "192.168.100.18"]
+    port_group_id      = unifi_firewall_group.this["openvpn_port"].id
   }
 }
 
@@ -550,7 +387,7 @@ resource "unifi_firewall_policy" "allow_guest_to_printer_internal_to_internal" {
   destination = {
     zone_id         = data.unifi_firewall_zone.internal.id
     matching_target = "IP"
-    ip_group_id     = unifi_firewall_group.printers.id
+    ip_group_id     = unifi_firewall_group.this["printers"].id
   }
 }
 
@@ -570,7 +407,7 @@ resource "unifi_firewall_policy" "allow_guest_to_printer_internal_to_hotspot" {
   destination = {
     zone_id         = data.unifi_firewall_zone.hotspot.id
     matching_target = "IP"
-    ip_group_id     = unifi_firewall_group.printers.id
+    ip_group_id     = unifi_firewall_group.this["printers"].id
   }
 }
 
@@ -590,7 +427,7 @@ resource "unifi_firewall_policy" "allow_guest_to_printer_internal_to_external" {
   destination = {
     zone_id         = data.unifi_firewall_zone.external.id
     matching_target = "IP"
-    ip_group_id     = unifi_firewall_group.printers.id
+    ip_group_id     = unifi_firewall_group.this["printers"].id
   }
 }
 
@@ -610,7 +447,7 @@ resource "unifi_firewall_policy" "allow_guest_to_printer_internal_to_vpn" {
   destination = {
     zone_id         = data.unifi_firewall_zone.vpn.id
     matching_target = "IP"
-    ip_group_id     = unifi_firewall_group.printers.id
+    ip_group_id     = unifi_firewall_group.this["printers"].id
   }
 }
 
@@ -620,6 +457,7 @@ resource "unifi_firewall_policy" "block_not_to_all_internal_to_internal" {
   protocol   = "all"
   enabled    = true
   ip_version = "IPV4"
+  logging    = true
 
   source = {
     zone_id         = data.unifi_firewall_zone.internal.id
@@ -648,25 +486,6 @@ resource "unifi_firewall_policy" "block_not_to_all_internal_to_hotspot" {
 
   destination = {
     zone_id         = data.unifi_firewall_zone.hotspot.id
-    matching_target = "ANY"
-  }
-}
-
-resource "unifi_firewall_policy" "block_not_to_all_internal_to_external" {
-  name       = "Block NoT to All"
-  action     = "BLOCK"
-  protocol   = "all"
-  enabled    = true
-  ip_version = "IPV4"
-
-  source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
-    matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.not_network.id]
-  }
-
-  destination = {
-    zone_id         = data.unifi_firewall_zone.external.id
     matching_target = "ANY"
   }
 }
@@ -766,48 +585,6 @@ resource "unifi_firewall_policy" "block_ipcam_to_all_internal_to_vpn" {
   }
 }
 
-resource "unifi_firewall_policy" "allow_k8s_ingress_external_to_external" {
-  name       = "Allow K8S Ingress"
-  action     = "ALLOW"
-  protocol   = "tcp_udp"
-  enabled    = true
-  ip_version = "IPV4"
-
-  source = {
-    zone_id         = data.unifi_firewall_zone.external.id
-    matching_target = "ANY"
-  }
-
-  destination = {
-    zone_id            = data.unifi_firewall_zone.external.id
-    matching_target    = "IP"
-    ips                = ["192.168.100.7", "192.168.100.17"]
-    port_matching_type = "SPECIFIC"
-    port               = "80,443"
-  }
-}
-
-resource "unifi_firewall_policy" "allow_k8s_ingress_external_internal_to_external" {
-  name       = "Allow K8S Ingress - External"
-  action     = "ALLOW"
-  protocol   = "tcp_udp"
-  enabled    = true
-  ip_version = "IPV4"
-
-  source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
-    matching_target = "ANY"
-  }
-
-  destination = {
-    zone_id            = data.unifi_firewall_zone.external.id
-    matching_target    = "IP"
-    ips                = ["192.168.100.7", "192.168.100.17"]
-    port_matching_type = "SPECIFIC"
-    port               = "80,443"
-  }
-}
-
 resource "unifi_firewall_policy" "allow_not_for_all_internal_to_external" {
   name       = "Allow NoT for All"
   action     = "ALLOW"
@@ -843,6 +620,402 @@ resource "unifi_firewall_policy" "allow_k8s_cp_vip_internal_to_external" {
   destination = {
     zone_id         = data.unifi_firewall_zone.external.id
     matching_target = "IP"
-    ips             = ["192.168.100.30"]
+    ips             = [local.k8s.control_plane]
   }
+}
+
+# ---------------------------------------------------------------------------
+# The K8S VIP subnet is BGP-routed and not a UniFi network, so UniFi evaluates
+# it in the External destination zone:
+#   internal clients -> K8S VIPs : Internal -> External
+#   internet         -> K8S VIPs : External -> External
+# ---------------------------------------------------------------------------
+
+# Internal -> External (LAN/Guest/IoT/NoT reaching the K8S VIPs)
+
+resource "unifi_firewall_policy" "allow_lan_to_k8s_network_internal_to_external" {
+  name        = "Allow LAN to K8S Network"
+  description = "Trusted LAN may reach all K8S VIPs in ${local.k8s.network_cidr} (Traefik gateways, MQTT broker)."
+  action      = "ALLOW"
+  protocol    = "all"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = data.unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [data.unifi_network.lan.id]
+  }
+
+  destination = {
+    zone_id         = data.unifi_firewall_zone.external.id
+    matching_target = "IP"
+    ip_group_id     = unifi_firewall_group.this["k8s_network"].id
+  }
+}
+
+resource "unifi_firewall_policy" "allow_guest_to_k8s_gateways_internal_to_external" {
+  name        = "Allow Guest to K8S Gateways"
+  description = "Guest devices may reach the Traefik gateways ${local.k8s.external_ingress}/${local.k8s.internal_ingress} on HTTP/HTTPS (80,443) only."
+  action      = "ALLOW"
+  protocol    = "tcp_udp"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = data.unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [data.unifi_network.guest.id]
+  }
+
+  destination = {
+    zone_id            = data.unifi_firewall_zone.external.id
+    matching_target    = "IP"
+    ips                = [local.k8s.external_ingress, local.k8s.internal_ingress]
+    port_matching_type = "SPECIFIC"
+    port               = "80,443"
+  }
+
+  depends_on = [unifi_firewall_policy.allow_lan_to_k8s_network_internal_to_external]
+}
+
+resource "unifi_firewall_policy" "block_guest_to_k8s_network_internal_to_external" {
+  name        = "Block Guest to K8S Network"
+  description = "Guest devices are blocked from all K8S VIPs except the gateway allow above (blocks MQTT ${local.k8s.mqtt_broker}, control plane ${local.k8s.control_plane}, future VIPs)."
+  action      = "BLOCK"
+  protocol    = "all"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = data.unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [data.unifi_network.guest.id]
+  }
+
+  destination = {
+    zone_id         = data.unifi_firewall_zone.external.id
+    matching_target = "IP"
+    ip_group_id     = unifi_firewall_group.this["k8s_network"].id
+  }
+
+  depends_on = [unifi_firewall_policy.allow_guest_to_k8s_gateways_internal_to_external]
+}
+
+resource "unifi_firewall_policy" "allow_iot_to_k8s_gateways_internal_to_external" {
+  name        = "Allow IoT to K8S Gateways"
+  description = "IoT devices may reach the external Traefik gateway ${local.k8s.external_ingress} on HTTP/HTTPS (80,443) only (e.g. Plex at plex.samholton.com)."
+  action      = "ALLOW"
+  protocol    = "tcp_udp"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = data.unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [data.unifi_network.iot.id]
+  }
+
+  destination = {
+    zone_id            = data.unifi_firewall_zone.external.id
+    matching_target    = "IP"
+    ips                = [local.k8s.external_ingress]
+    port_matching_type = "SPECIFIC"
+    port               = "80,443"
+  }
+
+  depends_on = [unifi_firewall_policy.block_guest_to_k8s_network_internal_to_external]
+}
+
+# Creating this policy appends it to the bottom of the Internal -> External
+# list, while an in-place update preserves its existing index. After the allow
+# rule above is created, reorder the two in the UniFi UI or recreate this block
+# with `-replace=...block_iot_to_k8s_network_internal_to_external` so it lands
+# below the allow.
+resource "unifi_firewall_policy" "block_iot_to_k8s_network_internal_to_external" {
+  name        = "Block IoT to K8S Network"
+  description = "IoT devices are blocked from all K8S VIPs except the external gateway allow above (blocks MQTT ${local.k8s.mqtt_broker}, internal gateway ${local.k8s.internal_ingress}, control plane ${local.k8s.control_plane}, future VIPs)."
+  action      = "BLOCK"
+  protocol    = "all"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = data.unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [data.unifi_network.iot.id]
+  }
+
+  destination = {
+    zone_id         = data.unifi_firewall_zone.external.id
+    matching_target = "IP"
+    ip_group_id     = unifi_firewall_group.this["k8s_network"].id
+  }
+
+  depends_on = [unifi_firewall_policy.allow_iot_to_k8s_gateways_internal_to_external]
+}
+
+resource "unifi_firewall_policy" "allow_not_to_mqtt_internal_to_external" {
+  name        = "Allow NoT to MQTT"
+  description = "Local-only (NoT) devices may reach the MQTT broker ${local.k8s.mqtt_broker} on port 1883 only."
+  action      = "ALLOW"
+  protocol    = "tcp"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = data.unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [data.unifi_network.not_network.id]
+  }
+
+  destination = {
+    zone_id            = data.unifi_firewall_zone.external.id
+    matching_target    = "IP"
+    ip_group_id        = unifi_firewall_group.this["mqtt_broker"].id
+    port_matching_type = "OBJECT"
+    port_group_id      = unifi_firewall_group.this["mqtt_port"].id
+  }
+
+  depends_on = [unifi_firewall_policy.block_iot_to_k8s_network_internal_to_external]
+}
+
+# Re-created so it is appended after the MQTT allow (the existing policy sits
+# above newly created rules and would otherwise shadow it).
+resource "unifi_firewall_policy" "block_not_to_all_egress_internal_to_external" {
+  name        = "Block NoT to All"
+  description = "NoT devices are blocked from all External destinations (internet and other K8S VIPs); must stay below the MQTT allow."
+  action      = "BLOCK"
+  protocol    = "all"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = data.unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [data.unifi_network.not_network.id]
+  }
+
+  destination = {
+    zone_id         = data.unifi_firewall_zone.external.id
+    matching_target = "ANY"
+  }
+
+  depends_on = [unifi_firewall_policy.allow_not_to_mqtt_internal_to_external]
+}
+
+# External -> External (internet reaching the public gateway VIP)
+
+resource "unifi_firewall_policy" "allow_internet_to_external_gateway_external_to_external" {
+  name        = "Allow Internet to External Gateway"
+  description = "Public internet may reach the external Traefik gateway ${local.k8s.external_ingress} on HTTP/HTTPS (DNAT port forwards 80,443)."
+  action      = "ALLOW"
+  protocol    = "tcp_udp"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = data.unifi_firewall_zone.external.id
+    matching_target = "ANY"
+  }
+
+  destination = {
+    zone_id            = data.unifi_firewall_zone.external.id
+    matching_target    = "IP"
+    ips                = [local.k8s.external_ingress]
+    port_matching_type = "SPECIFIC"
+    port               = "80,443"
+  }
+}
+
+resource "unifi_firewall_policy" "block_internet_to_k8s_network_external_to_external" {
+  name        = "Block Internet to K8S Network"
+  description = "Public internet is blocked from all K8S VIPs except the external gateway allow above (${local.k8s.mqtt_broker}, ${local.k8s.internal_ingress}, ${local.k8s.control_plane}, future VIPs)."
+  action      = "BLOCK"
+  protocol    = "all"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = data.unifi_firewall_zone.external.id
+    matching_target = "ANY"
+  }
+
+  destination = {
+    zone_id         = data.unifi_firewall_zone.external.id
+    matching_target = "IP"
+    ip_group_id     = unifi_firewall_group.this["k8s_network"].id
+  }
+
+  depends_on = [unifi_firewall_policy.allow_internet_to_external_gateway_external_to_external]
+}
+
+# ---------------------------------------------------------------------------
+# Guest isolation (Guest VLAN): internet + Traefik gateways + Cast + printer
+# only. Explicit allows must sit above the Guest block rules.
+# ---------------------------------------------------------------------------
+
+resource "unifi_firewall_policy" "allow_guest_to_iot_cast_tcp_internal_to_internal" {
+  name        = "Allow Guest to IoT Cast (TCP)"
+  description = "Guest devices may control/cast to IoT Google Cast devices (TCP 8008,8009,8443)."
+  action      = "ALLOW"
+  protocol    = "tcp"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = data.unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [data.unifi_network.guest.id]
+  }
+
+  destination = {
+    zone_id            = data.unifi_firewall_zone.internal.id
+    matching_target    = "NETWORK"
+    network_ids        = [data.unifi_network.iot.id]
+    port_matching_type = "SPECIFIC"
+    port               = "8008,8009,8443"
+  }
+}
+
+resource "unifi_firewall_policy" "allow_guest_to_iot_cast_udp_internal_to_internal" {
+  name        = "Allow Guest to IoT Cast (UDP)"
+  description = "Guest devices may cast media and use mDNS to IoT devices (UDP 5353,32768-60999)."
+  action      = "ALLOW"
+  protocol    = "udp"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = data.unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [data.unifi_network.guest.id]
+  }
+
+  destination = {
+    zone_id            = data.unifi_firewall_zone.internal.id
+    matching_target    = "NETWORK"
+    network_ids        = [data.unifi_network.iot.id]
+    port_matching_type = "SPECIFIC"
+    port               = "5353,32768-60999"
+  }
+
+  depends_on = [unifi_firewall_policy.allow_guest_to_iot_cast_tcp_internal_to_internal]
+}
+
+resource "unifi_firewall_policy" "allow_guest_dns_to_gateway_internal_to_internal" {
+  name        = "Allow Guest DNS to Gateway"
+  description = "Guest devices may send DNS queries to the UCG gateway address ${local.lan_hosts.gateway} (port 53)."
+  action      = "ALLOW"
+  protocol    = "tcp_udp"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = data.unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [data.unifi_network.guest.id]
+  }
+
+  destination = {
+    zone_id            = data.unifi_firewall_zone.internal.id
+    matching_target    = "IP"
+    ip_group_id        = unifi_firewall_group.this["gateway"].id
+    port_matching_type = "SPECIFIC"
+    port               = "53"
+  }
+
+  depends_on = [unifi_firewall_policy.allow_guest_to_iot_cast_udp_internal_to_internal]
+}
+
+resource "unifi_firewall_policy" "block_guest_to_iot_internal_to_internal" {
+  name        = "Block Guest to IoT"
+  description = "Guest devices are blocked from IoT except the Cast ports allowed above."
+  action      = "BLOCK"
+  protocol    = "all"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = data.unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [data.unifi_network.guest.id]
+  }
+
+  destination = {
+    zone_id         = data.unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [data.unifi_network.iot.id]
+  }
+
+  depends_on = [unifi_firewall_policy.allow_guest_dns_to_gateway_internal_to_internal]
+}
+
+resource "unifi_firewall_policy" "block_guest_to_lan_internal_to_internal" {
+  name        = "Block Guest to LAN"
+  description = "Guest devices are blocked from the trusted LAN (workstations, Proxmox, K8s nodes, NAS, management) except the existing Guest->Printer allow above."
+  action      = "BLOCK"
+  protocol    = "all"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = data.unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [data.unifi_network.guest.id]
+  }
+
+  destination = {
+    zone_id         = data.unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [data.unifi_network.lan.id]
+  }
+
+  depends_on = [unifi_firewall_policy.block_guest_to_iot_internal_to_internal]
+}
+
+resource "unifi_firewall_policy" "block_guest_to_not_internal_to_internal" {
+  name        = "Block Guest to NoT"
+  description = "Guest devices are blocked from the local-only (NoT) network."
+  action      = "BLOCK"
+  protocol    = "all"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = data.unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [data.unifi_network.guest.id]
+  }
+
+  destination = {
+    zone_id         = data.unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [data.unifi_network.not_network.id]
+  }
+
+  depends_on = [unifi_firewall_policy.block_guest_to_lan_internal_to_internal]
+}
+
+resource "unifi_firewall_policy" "block_guest_to_ipcam_internal_to_internal" {
+  name        = "Block Guest to IPCAM"
+  description = "Guest devices are blocked from the camera (IPCAM) network."
+  action      = "BLOCK"
+  protocol    = "all"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = data.unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [data.unifi_network.guest.id]
+  }
+
+  destination = {
+    zone_id         = data.unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [data.unifi_network.ipcam.id]
+  }
+
+  depends_on = [unifi_firewall_policy.block_guest_to_not_internal_to_internal]
 }

@@ -156,16 +156,18 @@ Required values:
 
 - `UNIFI_API` — use the trusted hostname `https://unifi.samholton.com` (the
   bare-IP certificate has no IP SAN, so TLS verification fails against it)
-- `UNIFI_USERNAME` / `UNIFI_PASSWORD` — a UniFi Network **Full Admin** account
-  (limited roles receive `403 Forbidden` on firewall writes)
+- `UNIFI_API_KEY` — API key created while signed in as a UniFi Network
+  **Full Admin** account (limited roles receive `403 Forbidden` on firewall writes)
+- `TF_VAR_cloudflare_ddns_token` — Cloudflare API token (`Zone → DNS → Edit`)
+  used by the native Cloudflare Dynamic DNS entries
 
 The S3 state-backend keys come from `terraform/shared/state.secret.yaml`.
 
-Initialise, adopt the existing controller objects, then verify a clean plan:
+The existing controller objects are already imported into state. Initialise and
+verify a clean plan:
 
 ```bash
 just tf-ucg init
-just tf-ucg-import
 just tf-ucg plan
 ```
 

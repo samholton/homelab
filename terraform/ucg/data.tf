@@ -35,3 +35,7 @@ data "unifi_network" "lan" {
 data "unifi_network" "not_network" {
   name = "NoT"
 }
+
+data "unifi_network" "iot" {
+  name = "IoT"
+}

@@ -6,10 +6,17 @@ Manages the UCG-Fiber's UniFi Network configuration for the default site:
 - `firewall_groups.tf` — address/port groups (`unifi_firewall_group`)
 - `dns_records.tf` — static local DNS records (`unifi_dns_record`)
 - `nat_rules.tf` — V2 NAT / port-forward rules (`unifi_nat`)
+- `static_routes.tf` — static routes (`unifi_static_route`)
+- `dynamic_dns.tf` — native Cloudflare Dynamic DNS entries (`unifi_dynamic_dns`)
 
 Zones and networks are read through `data.tf`; they are **not** managed by this
 stack. The K8s `192.168.100.0/24` subnet is BGP-routed by kube-vip and is not a
 UniFi network, so firewall rules that target it use literal IPs/CIDRs.
+
+Because `192.168.100.0/24` is not a UniFi network, UniFi evaluates it in the
+**External destination zone**: rules for internal clients reaching it belong to
+`Internal → External`, and rules for internet clients belong to
+`External → External`.
 
 ## Important: policy ordering is not managed by Terraform
 
@@ -21,10 +28,12 @@ rule relative to existing rules.
 Consequences:
 
 - Importing existing policies as-is does not change their order.
-- Editing a policy in Terraform re-appends it below the other rules in its zone pair.
-  For order-sensitive changes (for example an ALLOW that must sit above a BLOCK),
-  order new/updated rules in the UniFi UI afterwards, or design the rule set so the
-  required order is the order in which Terraform applies the rules.
+- Creating a policy appends it below the other rules in its zone pair. Updating a
+  policy's fields in place preserves its existing index (observed with provider
+  v0.70.2). For order-sensitive changes (for example an ALLOW that must sit above a
+  BLOCK), create the allow first and the block second, recreate the block with
+  `just tf-ucg apply -replace=unifi_firewall_policy.<name>` so it lands below the
+  allow, or reorder the rules in the UniFi UI afterwards.
 - Reordering a rule in the UniFi UI is safe: Terraform does not track `index`, so the
   next plan will still be clean as long as the rule contents did not change.
 
@@ -43,7 +52,12 @@ firewall policies through the local API returns `403 Forbidden` for limited role
 
    - `UNIFI_API` — use the trusted hostname `https://unifi.samholton.com` so TLS
      verification works (the bare `192.168.2.1` certificate has no IP SAN)
-   - `UNIFI_USERNAME` / `UNIFI_PASSWORD` — the Full Admin UniFi Network account
+   - `UNIFI_API_KEY` — API key created while signed in as the Full Admin UniFi
+     Network account (skips per-run login/throttling; username/password are
+     ignored when this is set)
+   - `TF_VAR_cloudflare_ddns_token` — Cloudflare API token with
+     `Zone → DNS → Edit` for the DDNS zones; add hostname → zone entries to
+     `local.cloudflare_ddns_records` in `locals.tf`
 
    The S3 state-backend credentials (`AWS_ACCESS_KEY_ID` /
    `AWS_SECRET_ACCESS_KEY`) are shared with the other stacks in
@@ -55,42 +69,29 @@ firewall policies through the local API returns `403 Forbidden` for limited role
    just tf-ucg init
    ```
 
-3. Import the existing firewall groups, firewall policies, DNS records and NAT
-   rules. The script is idempotent and skips resources already in state:
-
-   ```bash
-   just tf-ucg-import
-   ```
-
-4. Confirm the import is clean (expect **no changes**):
+3. Confirm the state matches the controller (expect **no changes**):
 
    ```bash
    just tf-ucg plan
    ```
 
-If the plan is not empty, check for controller-side changes since the import, or
-fields that need to be added to the matching resource block (optional controller
-fields are adopted on import when omitted).
+The existing firewall groups, firewall policies, DNS records and NAT rules are
+already imported into state under the `ucg/terraform.tfstate` key.
 
 ## Day-to-day
+
+Make all changes to managed firewall policies/groups, DNS records and NAT rules
+through Terraform only — avoid editing them in the UniFi UI, or the next plan
+will show drift.
 
 ```bash
 just tf-ucg plan
 just tf-ucg apply
 ```
 
-Always import/adopt an existing resource before editing it in Terraform so the
-provider updates it instead of creating a duplicate.
-
-## Importing a newly created object later
-
-Add the resource block to the matching `.tf` file and run:
-
-```bash
-just tf-ucg import unifi_firewall_policy.<label> <policy-id>
-```
-
-For a non-default site use `default:<id>` as the import id.
+If a managed object is ever created outside Terraform by mistake, either delete
+it in the UI and let Terraform recreate it, or adopt it into the matching
+resource block with `just tf-ucg import <address> <id>`.
 
 ## Checking state
 
