@@ -6,7 +6,7 @@ resource "unifi_nat" "port_forward_nginx_ingress_80" {
   enabled            = true
   protocol           = "tcp_udp"
   ip_version         = "IPV4"
-  in_interface       = data.unifi_network.internet_1.id
+  in_interface       = unifi_wan.internet_1.id
   ip_address         = local.k8s.external_ingress
   rule_index         = 0
   setting_preference = "manual"
@@ -23,7 +23,7 @@ resource "unifi_nat" "port_forward_nginx_ingress_443" {
   enabled            = true
   protocol           = "tcp_udp"
   ip_version         = "IPV4"
-  in_interface       = data.unifi_network.internet_1.id
+  in_interface       = unifi_wan.internet_1.id
   ip_address         = local.k8s.external_ingress
   rule_index         = 1
   setting_preference = "manual"
@@ -40,7 +40,7 @@ resource "unifi_nat" "openvpn" {
   enabled            = true
   protocol           = "tcp_udp"
   ip_version         = "IPV4"
-  in_interface       = data.unifi_network.internet_1.id
+  in_interface       = unifi_wan.internet_1.id
   ip_address         = local.lan_hosts.openvpn
   rule_index         = 2
   setting_preference = "manual"
