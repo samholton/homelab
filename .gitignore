@@ -5,3 +5,4 @@
 *.tfstate.*
 *.tfplan
 *.tfplan.*
+plan.out

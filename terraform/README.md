@@ -6,7 +6,7 @@ manually bootstrapped `terraform-state` RustFS bucket.
 | Stack | Path | State key |
 | --- | --- | --- |
 | RustFS | `terraform/rustfs` | `rustfs/terraform.tfstate` |
-| UniFi/UCG (future) | `terraform/ucg` | `ucg/terraform.tfstate` |
+| UniFi/UCG | `terraform/ucg` | `ucg/terraform.tfstate` |
 
 ## Prerequisites
 
@@ -14,9 +14,14 @@ manually bootstrapped `terraform-state` RustFS bucket.
 - `tofu` (OpenTofu; change `justfile` if you want to use `terraform`)
 - `just`
 
-The encrypted `terraform.secret.yaml` files live in each stack directory. They
-are flat YAML so `sops exec-env` can place their values in the environment of
-the `tofu` process without writing plaintext to disk.
+The shared S3 state-backend credentials live in
+`terraform/shared/state.secret.yaml`. Each stack's own `terraform.secret.yaml`
+holds only its provider credentials. All files are flat YAML so nested
+`sops exec-env` calls can place their values in the environment of the `tofu`
+process without writing plaintext to disk.
+
+Rotating the `terraform-state` access key only requires updating
+`terraform/shared/state.secret.yaml`.
 
 ## Manual RustFS setup
 
@@ -50,7 +55,7 @@ RustFS root credentials as break-glass access only.
 
 3. Create a local IAM user `terraform-state` with a strong secret key and
    attach `terraform-state-backend`.
-4. Store its access key/secret key in `terraform.secret.yaml` as
+4. Store its access key/secret key in `terraform/shared/state.secret.yaml` as
    `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`.
 
 This user only has access to the Terraform state bucket.
@@ -64,7 +69,8 @@ Create a separate local IAM user for the RustFS Terraform provider:
 - Status: `enabled`
 - Policy: built-in `consoleAdmin`
 
-Store it in `terraform.secret.yaml` as `RUSTFS_USER` / `RUSTFS_SECRET`.
+Store it in `terraform/rustfs/terraform.secret.yaml` as `RUSTFS_USER` /
+`RUSTFS_SECRET`.
 
 Use `consoleAdmin` for this dedicated automation user; do not reuse the root
 credentials or the state-backend user, and do not place this key in Kubernetes.
@@ -101,10 +107,10 @@ sops edit terraform/rustfs/terraform.secret.yaml
 
 Required values:
 
-- `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` — the `terraform-state` IAM
-  user/key used by the S3 state backend
 - `RUSTFS_USER` / `RUSTFS_SECRET` — the RustFS Terraform admin user/key used
   by the `caberdo/rustfs` provider
+
+The S3 state-backend keys come from `terraform/shared/state.secret.yaml`.
 
 Create the CNPG IAM users listed in
 [Manual RustFS setup](#3-cnpg-backup-iam-users) in RustFS Console with no policy
@@ -132,3 +138,39 @@ not exist.
 
 State is stored in the manually created `terraform-state` bucket, which must
 already have versioning enabled. The backend uses `use_lockfile = true`.
+
+## UniFi/UCG stack
+
+The `ucg` stack manages the UCG-Fiber's firewall policies, firewall groups,
+static DNS records and NAT rules through the `ubiquiti-community/unifi`
+provider. See [`ucg/README.md`](ucg/README.md) for the full workflow.
+
+Before the first use, edit the encrypted secrets file and replace the
+placeholders:
+
+```bash
+sops edit terraform/ucg/terraform.secret.yaml
+```
+
+Required values:
+
+- `UNIFI_API` — use the trusted hostname `https://unifi.samholton.com` (the
+  bare-IP certificate has no IP SAN, so TLS verification fails against it)
+- `UNIFI_API_KEY` — API key created while signed in as a UniFi Network
+  **Full Admin** account (limited roles receive `403 Forbidden` on firewall writes)
+- `TF_VAR_cloudflare_ddns_token` — Cloudflare API token (`Zone → DNS → Edit`)
+  used by the native Cloudflare Dynamic DNS entries
+
+The S3 state-backend keys come from `terraform/shared/state.secret.yaml`.
+
+The existing controller objects are already imported into state. Initialise and
+verify a clean plan:
+
+```bash
+just tf-ucg init
+just tf-ucg plan
+```
+
+Policy ordering is not managed by the provider: UniFi appends created/updated
+policies to the bottom of their zone pair. See [`ucg/README.md`](ucg/README.md)
+before changing rules that depend on order.
