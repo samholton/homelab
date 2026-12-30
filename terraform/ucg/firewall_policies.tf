@@ -8,12 +8,12 @@ resource "unifi_firewall_policy" "icmp_external_to_internal" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.external.id
+    zone_id         = unifi_firewall_zone.external.id
     matching_target = "ANY"
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "ANY"
   }
 }
@@ -26,12 +26,12 @@ resource "unifi_firewall_policy" "icmp_external_to_hotspot" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.external.id
+    zone_id         = unifi_firewall_zone.external.id
     matching_target = "ANY"
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.hotspot.id
+    zone_id         = unifi_firewall_zone.hotspot.id
     matching_target = "ANY"
   }
 }
@@ -44,12 +44,12 @@ resource "unifi_firewall_policy" "icmp_external_to_external" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.external.id
+    zone_id         = unifi_firewall_zone.external.id
     matching_target = "ANY"
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.external.id
+    zone_id         = unifi_firewall_zone.external.id
     matching_target = "ANY"
   }
 }
@@ -62,12 +62,12 @@ resource "unifi_firewall_policy" "icmp_external_to_vpn" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.external.id
+    zone_id         = unifi_firewall_zone.external.id
     matching_target = "ANY"
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.vpn.id
+    zone_id         = unifi_firewall_zone.vpn.id
     matching_target = "ANY"
   }
 }
@@ -81,12 +81,12 @@ resource "unifi_firewall_policy" "allow_established_related_internal_to_internal
   connection_state_type = "RESPOND_ONLY"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "ANY"
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "ANY"
   }
 }
@@ -100,12 +100,12 @@ resource "unifi_firewall_policy" "allow_established_related_internal_to_hotspot"
   connection_state_type = "RESPOND_ONLY"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "ANY"
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.hotspot.id
+    zone_id         = unifi_firewall_zone.hotspot.id
     matching_target = "ANY"
   }
 }
@@ -119,12 +119,12 @@ resource "unifi_firewall_policy" "allow_established_related_internal_to_external
   connection_state_type = "RESPOND_ONLY"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "ANY"
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.external.id
+    zone_id         = unifi_firewall_zone.external.id
     matching_target = "ANY"
   }
 }
@@ -138,12 +138,12 @@ resource "unifi_firewall_policy" "allow_established_related_internal_to_vpn" {
   connection_state_type = "RESPOND_ONLY"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "ANY"
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.vpn.id
+    zone_id         = unifi_firewall_zone.vpn.id
     matching_target = "ANY"
   }
 }
@@ -156,12 +156,12 @@ resource "unifi_firewall_policy" "allow_ntp_for_all_internal_to_internal" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "ANY"
   }
 
   destination = {
-    zone_id            = data.unifi_firewall_zone.internal.id
+    zone_id            = unifi_firewall_zone.internal.id
     matching_target    = "IP"
     ip_group_id        = unifi_firewall_group.this["gateway"].id
     port_matching_type = "OBJECT"
@@ -177,12 +177,12 @@ resource "unifi_firewall_policy" "allow_ntp_for_all_internal_to_hotspot" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "ANY"
   }
 
   destination = {
-    zone_id            = data.unifi_firewall_zone.hotspot.id
+    zone_id            = unifi_firewall_zone.hotspot.id
     matching_target    = "IP"
     ip_group_id        = unifi_firewall_group.this["gateway"].id
     port_matching_type = "OBJECT"
@@ -198,12 +198,12 @@ resource "unifi_firewall_policy" "allow_ntp_for_all_internal_to_vpn" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "ANY"
   }
 
   destination = {
-    zone_id            = data.unifi_firewall_zone.vpn.id
+    zone_id            = unifi_firewall_zone.vpn.id
     matching_target    = "IP"
     ip_group_id        = unifi_firewall_group.this["gateway"].id
     port_matching_type = "OBJECT"
@@ -219,12 +219,12 @@ resource "unifi_firewall_policy" "allow_vpn_from_all_internal_to_internal" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "ANY"
   }
 
   destination = {
-    zone_id            = data.unifi_firewall_zone.internal.id
+    zone_id            = unifi_firewall_zone.internal.id
     matching_target    = "IP"
     ip_group_id        = unifi_firewall_group.this["openvpn_server"].id
     port_matching_type = "OBJECT"
@@ -240,12 +240,12 @@ resource "unifi_firewall_policy" "allow_vpn_from_all_internal_to_hotspot" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "ANY"
   }
 
   destination = {
-    zone_id            = data.unifi_firewall_zone.hotspot.id
+    zone_id            = unifi_firewall_zone.hotspot.id
     matching_target    = "IP"
     ip_group_id        = unifi_firewall_group.this["openvpn_server"].id
     port_matching_type = "OBJECT"
@@ -261,12 +261,12 @@ resource "unifi_firewall_policy" "allow_vpn_from_all_internal_to_external" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "ANY"
   }
 
   destination = {
-    zone_id            = data.unifi_firewall_zone.external.id
+    zone_id            = unifi_firewall_zone.external.id
     matching_target    = "IP"
     ip_group_id        = unifi_firewall_group.this["openvpn_server"].id
     port_matching_type = "OBJECT"
@@ -282,12 +282,12 @@ resource "unifi_firewall_policy" "allow_vpn_from_all_internal_to_vpn" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "ANY"
   }
 
   destination = {
-    zone_id            = data.unifi_firewall_zone.vpn.id
+    zone_id            = unifi_firewall_zone.vpn.id
     matching_target    = "IP"
     ip_group_id        = unifi_firewall_group.this["openvpn_server"].id
     port_matching_type = "OBJECT"
@@ -303,13 +303,13 @@ resource "unifi_firewall_policy" "allow_lan_to_all_internal_to_internal" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.lan.id]
+    network_ids     = [unifi_network.lan.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "ANY"
   }
 }
@@ -322,13 +322,13 @@ resource "unifi_firewall_policy" "allow_lan_to_all_internal_to_hotspot" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.lan.id]
+    network_ids     = [unifi_network.lan.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.hotspot.id
+    zone_id         = unifi_firewall_zone.hotspot.id
     matching_target = "ANY"
   }
 }
@@ -341,13 +341,13 @@ resource "unifi_firewall_policy" "allow_lan_to_all_internal_to_external" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.lan.id]
+    network_ids     = [unifi_network.lan.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.external.id
+    zone_id         = unifi_firewall_zone.external.id
     matching_target = "ANY"
   }
 }
@@ -360,13 +360,13 @@ resource "unifi_firewall_policy" "allow_lan_to_all_internal_to_vpn" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.lan.id]
+    network_ids     = [unifi_network.lan.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.vpn.id
+    zone_id         = unifi_firewall_zone.vpn.id
     matching_target = "ANY"
   }
 }
@@ -379,13 +379,13 @@ resource "unifi_firewall_policy" "allow_guest_to_printer_internal_to_internal" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.guest.id]
+    network_ids     = [unifi_network.guest.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "IP"
     ip_group_id     = unifi_firewall_group.this["printers"].id
   }
@@ -399,13 +399,13 @@ resource "unifi_firewall_policy" "allow_guest_to_printer_internal_to_hotspot" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.guest.id]
+    network_ids     = [unifi_network.guest.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.hotspot.id
+    zone_id         = unifi_firewall_zone.hotspot.id
     matching_target = "IP"
     ip_group_id     = unifi_firewall_group.this["printers"].id
   }
@@ -419,13 +419,13 @@ resource "unifi_firewall_policy" "allow_guest_to_printer_internal_to_external" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.guest.id]
+    network_ids     = [unifi_network.guest.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.external.id
+    zone_id         = unifi_firewall_zone.external.id
     matching_target = "IP"
     ip_group_id     = unifi_firewall_group.this["printers"].id
   }
@@ -439,13 +439,13 @@ resource "unifi_firewall_policy" "allow_guest_to_printer_internal_to_vpn" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.guest.id]
+    network_ids     = [unifi_network.guest.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.vpn.id
+    zone_id         = unifi_firewall_zone.vpn.id
     matching_target = "IP"
     ip_group_id     = unifi_firewall_group.this["printers"].id
   }
@@ -460,13 +460,13 @@ resource "unifi_firewall_policy" "block_not_to_all_internal_to_internal" {
   logging    = true
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.not_network.id]
+    network_ids     = [unifi_network.not_network.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "ANY"
   }
 }
@@ -479,13 +479,13 @@ resource "unifi_firewall_policy" "block_not_to_all_internal_to_hotspot" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.not_network.id]
+    network_ids     = [unifi_network.not_network.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.hotspot.id
+    zone_id         = unifi_firewall_zone.hotspot.id
     matching_target = "ANY"
   }
 }
@@ -498,13 +498,13 @@ resource "unifi_firewall_policy" "block_not_to_all_internal_to_vpn" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.not_network.id]
+    network_ids     = [unifi_network.not_network.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.vpn.id
+    zone_id         = unifi_firewall_zone.vpn.id
     matching_target = "ANY"
   }
 }
@@ -517,13 +517,13 @@ resource "unifi_firewall_policy" "block_ipcam_to_all_internal_to_internal" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.ipcam.id]
+    network_ids     = [unifi_network.ipcam.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "ANY"
   }
 }
@@ -536,13 +536,13 @@ resource "unifi_firewall_policy" "block_ipcam_to_all_internal_to_hotspot" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.ipcam.id]
+    network_ids     = [unifi_network.ipcam.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.hotspot.id
+    zone_id         = unifi_firewall_zone.hotspot.id
     matching_target = "ANY"
   }
 }
@@ -555,13 +555,13 @@ resource "unifi_firewall_policy" "block_ipcam_to_all_internal_to_external" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.ipcam.id]
+    network_ids     = [unifi_network.ipcam.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.external.id
+    zone_id         = unifi_firewall_zone.external.id
     matching_target = "ANY"
   }
 }
@@ -574,13 +574,13 @@ resource "unifi_firewall_policy" "block_ipcam_to_all_internal_to_vpn" {
   ip_version = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.ipcam.id]
+    network_ids     = [unifi_network.ipcam.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.vpn.id
+    zone_id         = unifi_firewall_zone.vpn.id
     matching_target = "ANY"
   }
 }
@@ -593,12 +593,12 @@ resource "unifi_firewall_policy" "allow_not_for_all_internal_to_external" {
   ip_version = "BOTH"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "ANY"
   }
 
   destination = {
-    zone_id            = data.unifi_firewall_zone.external.id
+    zone_id            = unifi_firewall_zone.external.id
     matching_target    = "ANY"
     port_matching_type = "SPECIFIC"
     port               = "123"
@@ -613,12 +613,12 @@ resource "unifi_firewall_policy" "allow_k8s_cp_vip_internal_to_external" {
   ip_version = "BOTH"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "ANY"
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.external.id
+    zone_id         = unifi_firewall_zone.external.id
     matching_target = "IP"
     ips             = [local.k8s.control_plane]
   }
@@ -642,13 +642,13 @@ resource "unifi_firewall_policy" "allow_lan_to_k8s_network_internal_to_external"
   ip_version  = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.lan.id]
+    network_ids     = [unifi_network.lan.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.external.id
+    zone_id         = unifi_firewall_zone.external.id
     matching_target = "IP"
     ip_group_id     = unifi_firewall_group.this["k8s_network"].id
   }
@@ -663,13 +663,13 @@ resource "unifi_firewall_policy" "allow_guest_to_k8s_gateways_internal_to_extern
   ip_version  = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.guest.id]
+    network_ids     = [unifi_network.guest.id]
   }
 
   destination = {
-    zone_id            = data.unifi_firewall_zone.external.id
+    zone_id            = unifi_firewall_zone.external.id
     matching_target    = "IP"
     ips                = [local.k8s.external_ingress, local.k8s.internal_ingress]
     port_matching_type = "SPECIFIC"
@@ -688,13 +688,13 @@ resource "unifi_firewall_policy" "block_guest_to_k8s_network_internal_to_externa
   ip_version  = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.guest.id]
+    network_ids     = [unifi_network.guest.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.external.id
+    zone_id         = unifi_firewall_zone.external.id
     matching_target = "IP"
     ip_group_id     = unifi_firewall_group.this["k8s_network"].id
   }
@@ -711,13 +711,13 @@ resource "unifi_firewall_policy" "allow_iot_to_k8s_gateways_internal_to_external
   ip_version  = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.iot.id]
+    network_ids     = [unifi_network.iot.id]
   }
 
   destination = {
-    zone_id            = data.unifi_firewall_zone.external.id
+    zone_id            = unifi_firewall_zone.external.id
     matching_target    = "IP"
     ips                = [local.k8s.external_ingress]
     port_matching_type = "SPECIFIC"
@@ -741,13 +741,13 @@ resource "unifi_firewall_policy" "block_iot_to_k8s_network_internal_to_external"
   ip_version  = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.iot.id]
+    network_ids     = [unifi_network.iot.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.external.id
+    zone_id         = unifi_firewall_zone.external.id
     matching_target = "IP"
     ip_group_id     = unifi_firewall_group.this["k8s_network"].id
   }
@@ -764,13 +764,13 @@ resource "unifi_firewall_policy" "allow_not_to_mqtt_internal_to_external" {
   ip_version  = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.not_network.id]
+    network_ids     = [unifi_network.not_network.id]
   }
 
   destination = {
-    zone_id            = data.unifi_firewall_zone.external.id
+    zone_id            = unifi_firewall_zone.external.id
     matching_target    = "IP"
     ip_group_id        = unifi_firewall_group.this["mqtt_broker"].id
     port_matching_type = "OBJECT"
@@ -791,13 +791,13 @@ resource "unifi_firewall_policy" "block_not_to_all_egress_internal_to_external" 
   ip_version  = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.not_network.id]
+    network_ids     = [unifi_network.not_network.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.external.id
+    zone_id         = unifi_firewall_zone.external.id
     matching_target = "ANY"
   }
 
@@ -815,12 +815,12 @@ resource "unifi_firewall_policy" "allow_internet_to_external_gateway_external_to
   ip_version  = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.external.id
+    zone_id         = unifi_firewall_zone.external.id
     matching_target = "ANY"
   }
 
   destination = {
-    zone_id            = data.unifi_firewall_zone.external.id
+    zone_id            = unifi_firewall_zone.external.id
     matching_target    = "IP"
     ips                = [local.k8s.external_ingress]
     port_matching_type = "SPECIFIC"
@@ -837,12 +837,12 @@ resource "unifi_firewall_policy" "block_internet_to_k8s_network_external_to_exte
   ip_version  = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.external.id
+    zone_id         = unifi_firewall_zone.external.id
     matching_target = "ANY"
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.external.id
+    zone_id         = unifi_firewall_zone.external.id
     matching_target = "IP"
     ip_group_id     = unifi_firewall_group.this["k8s_network"].id
   }
@@ -864,15 +864,15 @@ resource "unifi_firewall_policy" "allow_guest_to_iot_cast_tcp_internal_to_intern
   ip_version  = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.guest.id]
+    network_ids     = [unifi_network.guest.id]
   }
 
   destination = {
-    zone_id            = data.unifi_firewall_zone.internal.id
+    zone_id            = unifi_firewall_zone.internal.id
     matching_target    = "NETWORK"
-    network_ids        = [data.unifi_network.iot.id]
+    network_ids        = [unifi_network.iot.id]
     port_matching_type = "SPECIFIC"
     port               = "8008,8009,8443"
   }
@@ -887,15 +887,15 @@ resource "unifi_firewall_policy" "allow_guest_to_iot_cast_udp_internal_to_intern
   ip_version  = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.guest.id]
+    network_ids     = [unifi_network.guest.id]
   }
 
   destination = {
-    zone_id            = data.unifi_firewall_zone.internal.id
+    zone_id            = unifi_firewall_zone.internal.id
     matching_target    = "NETWORK"
-    network_ids        = [data.unifi_network.iot.id]
+    network_ids        = [unifi_network.iot.id]
     port_matching_type = "SPECIFIC"
     port               = "5353,32768-60999"
   }
@@ -912,13 +912,13 @@ resource "unifi_firewall_policy" "allow_guest_dns_to_gateway_internal_to_interna
   ip_version  = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.guest.id]
+    network_ids     = [unifi_network.guest.id]
   }
 
   destination = {
-    zone_id            = data.unifi_firewall_zone.internal.id
+    zone_id            = unifi_firewall_zone.internal.id
     matching_target    = "IP"
     ip_group_id        = unifi_firewall_group.this["gateway"].id
     port_matching_type = "SPECIFIC"
@@ -937,15 +937,15 @@ resource "unifi_firewall_policy" "block_guest_to_iot_internal_to_internal" {
   ip_version  = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.guest.id]
+    network_ids     = [unifi_network.guest.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.iot.id]
+    network_ids     = [unifi_network.iot.id]
   }
 
   depends_on = [unifi_firewall_policy.allow_guest_dns_to_gateway_internal_to_internal]
@@ -960,15 +960,15 @@ resource "unifi_firewall_policy" "block_guest_to_lan_internal_to_internal" {
   ip_version  = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.guest.id]
+    network_ids     = [unifi_network.guest.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.lan.id]
+    network_ids     = [unifi_network.lan.id]
   }
 
   depends_on = [unifi_firewall_policy.block_guest_to_iot_internal_to_internal]
@@ -983,15 +983,15 @@ resource "unifi_firewall_policy" "block_guest_to_not_internal_to_internal" {
   ip_version  = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.guest.id]
+    network_ids     = [unifi_network.guest.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.not_network.id]
+    network_ids     = [unifi_network.not_network.id]
   }
 
   depends_on = [unifi_firewall_policy.block_guest_to_lan_internal_to_internal]
@@ -1006,15 +1006,15 @@ resource "unifi_firewall_policy" "block_guest_to_ipcam_internal_to_internal" {
   ip_version  = "IPV4"
 
   source = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.guest.id]
+    network_ids     = [unifi_network.guest.id]
   }
 
   destination = {
-    zone_id         = data.unifi_firewall_zone.internal.id
+    zone_id         = unifi_firewall_zone.internal.id
     matching_target = "NETWORK"
-    network_ids     = [data.unifi_network.ipcam.id]
+    network_ids     = [unifi_network.ipcam.id]
   }
 
   depends_on = [unifi_firewall_policy.block_guest_to_not_internal_to_internal]

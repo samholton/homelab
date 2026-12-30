@@ -4,14 +4,23 @@ Manages the UCG-Fiber's UniFi Network configuration for the default site:
 
 - `firewall_policies.tf` — zone-based firewall policies (`unifi_firewall_policy`)
 - `firewall_groups.tf` — address/port groups (`unifi_firewall_group`)
+- `firewall_zones.tf` — zone-based firewall zones (`unifi_firewall_zone`)
+- `networks.tf` — internal LAN/VLAN networks (`unifi_network`: LAN, Guest, IoT, IPCAM, NoT)
+- `wan.tf` — WAN uplinks (`unifi_wan`: Internet 1, Internet 2)
+- `wlan.tf` — wireless SSIDs (`unifi_wlan`: Holton, Holton-Guest, Holton-IoT, Holton-NoT)
 - `dns_records.tf` — static local DNS records (`unifi_dns_record`)
 - `nat_rules.tf` — V2 NAT / port-forward rules (`unifi_nat`)
 - `static_routes.tf` — static routes (`unifi_static_route`)
 - `dynamic_dns.tf` — native Cloudflare Dynamic DNS entries (`unifi_dynamic_dns`)
 
-Zones and networks are read through `data.tf`; they are **not** managed by this
-stack. The K8s `192.168.100.0/24` subnet is BGP-routed by kube-vip and is not a
-UniFi network, so firewall rules that target it use literal IPs/CIDRs.
+The internal networks in `networks.tf`, WAN uplinks in `wan.tf`, WLANs in
+`wlan.tf`, and firewall zones in `firewall_zones.tf` are managed by Terraform.
+Zone membership is owned by `unifi_firewall_zone.network_ids`, while
+`unifi_network.firewall_zone_id` is left computed so the two sides do not
+fight. WLAN passphrases are deliberately omitted from config/state; use
+`passphrase_wo` if rotating from Terraform is ever needed. The K8s `192.168.100.0/24` subnet
+is BGP-routed by kube-vip and is not a UniFi network, so firewall rules that
+target it use literal IPs/CIDRs.
 
 Because `192.168.100.0/24` is not a UniFi network, UniFi evaluates it in the
 **External destination zone**: rules for internal clients reaching it belong to
@@ -75,14 +84,16 @@ firewall policies through the local API returns `403 Forbidden` for limited role
    just tf-ucg plan
    ```
 
-The existing firewall groups, firewall policies, DNS records and NAT rules are
-already imported into state under the `ucg/terraform.tfstate` key.
+The existing firewall zones, firewall groups, firewall policies, internal
+networks, WAN uplinks, WLANs, DNS records, NAT rules, static routes and dynamic
+DNS entries are imported into state under the `ucg/terraform.tfstate` key.
 
 ## Day-to-day
 
-Make all changes to managed firewall policies/groups, DNS records and NAT rules
-through Terraform only — avoid editing them in the UniFi UI, or the next plan
-will show drift.
+Make all changes to managed firewall policies/groups, networks, WAN uplinks,
+DNS records, NAT rules, static routes and dynamic DNS entries through Terraform
+only — avoid
+editing them in the UniFi UI, or the next plan will show drift.
 
 ```bash
 just tf-ucg plan
