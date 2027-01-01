@@ -20,7 +20,7 @@ spec:
     image:
       registry: registry-1.docker.io
       repository: bitnami/wordpress
-      tag: "latest@sha256:d9c20f162561c469ac1509400eb3a44bee7f2d4732dfdce36957ae3e80c9288e"
+      tag: "latest@sha256:e95affb27f5782f5029d214fcf8688635ec12132a1553258ee9aac8dd58fcafc"
     wordpressUsername: sam
     existingSecret: sideyardshootout-secret
     wordpressEmail: samholton@gmail.com
