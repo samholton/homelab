@@ -35,6 +35,17 @@ spec:
               # Use only IS-Net so the pod fits within 3Gi of memory.
               TRACERS: isnet
             probes:
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/auth/status
+                    port: 3000
+                  periodSeconds: 5
+                  timeoutSeconds: 5
+                  # Torch/ONNX imports take ~80s on cold start; allow up to 4m.
+                  failureThreshold: 48
               readiness:
                 enabled: true
                 custom: true
@@ -42,7 +53,6 @@ spec:
                   httpGet:
                     path: /api/auth/status
                     port: 3000
-                  initialDelaySeconds: 20
                   periodSeconds: 10
                   timeoutSeconds: 5
                   failureThreshold: 6
@@ -53,7 +63,6 @@ spec:
                   httpGet:
                     path: /api/auth/status
                     port: 3000
-                  initialDelaySeconds: 60
                   periodSeconds: 15
                   timeoutSeconds: 5
                   failureThreshold: 5
