@@ -61,7 +61,7 @@ spec:
       image:
         registry: registry-1.docker.io
         repository: bitnami/mariadb
-        tag: "latest@sha256:b2520e465e76d7969c9c8482fa43bfc393fc517f118729dc8d8f73cdec5e4213"
+        tag: "latest@sha256:482b36c1065faaabf34cd13bb180d1f381a9bd2f3fd6aa41d247fff1d1bda7c1"
       primary:
         # The WordPress chart defaults MariaDB to the micro preset; MariaDB 13
         # needs more CPU headroom for reliable startup and probes.
