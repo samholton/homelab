@@ -42,3 +42,8 @@ resource "unifi_firewall_zone" "dmz" {
   name        = "Dmz"
   network_ids = []
 }
+
+resource "unifi_firewall_zone" "kids" {
+  name        = "Kids"
+  network_ids = [unifi_network.kids.id]
+}

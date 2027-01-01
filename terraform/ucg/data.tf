@@ -4,3 +4,7 @@
 data "unifi_client_qos_rate" "default" {
   name = "Default"
 }
+
+data "unifi_ap_group" "all" {
+  name = "All APs"
+}
