@@ -98,3 +98,21 @@ resource "unifi_network" "not_network" {
     leasetime         = "24h0m0s"
   }
 }
+
+resource "unifi_network" "kids" {
+  name               = "Kids"
+  subnet             = local.kids_network.subnet
+  vlan               = 7
+  enabled            = true
+  purpose            = "corporate"
+  setting_preference = "manual"
+
+  dhcp_server = {
+    enabled           = true
+    start             = local.kids_network.dhcp_start
+    stop              = local.kids_network.dhcp_stop
+    gateway_enabled   = false
+    conflict_checking = true
+    leasetime         = "24h0m0s"
+  }
+}

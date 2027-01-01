@@ -9,6 +9,10 @@ resource "unifi_wlan" "holton" {
   name          = "Holton"
   network_id    = unifi_network.lan.id
   user_group_id = data.unifi_client_qos_rate.default.id
+  ap_group = {
+    ids  = [data.unifi_ap_group.all.id]
+    mode = "all"
+  }
 
   security     = "wpapsk"
   pmf_mode     = "disabled"
@@ -24,6 +28,10 @@ resource "unifi_wlan" "holton_guest" {
   name          = "Holton-Guest"
   network_id    = unifi_network.guest.id
   user_group_id = data.unifi_client_qos_rate.default.id
+  ap_group = {
+    ids  = [data.unifi_ap_group.all.id]
+    mode = "all"
+  }
 
   security  = "wpapsk"
   pmf_mode  = "disabled"
@@ -41,6 +49,10 @@ resource "unifi_wlan" "holton_iot" {
   name          = "Holton-IoT"
   network_id    = unifi_network.iot.id
   user_group_id = data.unifi_client_qos_rate.default.id
+  ap_group = {
+    ids  = [data.unifi_ap_group.all.id]
+    mode = "all"
+  }
 
   security     = "wpapsk"
   pmf_mode     = "disabled"
@@ -56,6 +68,10 @@ resource "unifi_wlan" "holton_not" {
   name          = "Holton-NoT"
   network_id    = unifi_network.not_network.id
   user_group_id = data.unifi_client_qos_rate.default.id
+  ap_group = {
+    ids  = [data.unifi_ap_group.all.id]
+    mode = "all"
+  }
 
   security     = "wpapsk"
   pmf_mode     = "disabled"
@@ -65,4 +81,25 @@ resource "unifi_wlan" "holton_not" {
   l2_isolation = false
   no2ghz_oui   = false
   wlan_bands   = ["2g"]
+}
+
+resource "unifi_wlan" "holton_kids" {
+  name          = "Holton-Kids"
+  network_id    = unifi_network.kids.id
+  user_group_id = data.unifi_client_qos_rate.default.id
+  ap_group = {
+    ids  = [data.unifi_ap_group.all.id]
+    mode = "all"
+  }
+
+  security              = "wpapsk"
+  passphrase_wo         = var.kids_wifi_passphrase
+  passphrase_wo_version = 1
+  pmf_mode              = "disabled"
+  enabled               = true
+  hide_ssid             = false
+  is_guest              = false
+  l2_isolation          = true
+  no2ghz_oui            = true
+  wlan_bands            = ["2g", "5g"]
 }

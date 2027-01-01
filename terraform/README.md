@@ -160,6 +160,7 @@ Required values:
   **Full Admin** account (limited roles receive `403 Forbidden` on firewall writes)
 - `TF_VAR_cloudflare_ddns_token` — Cloudflare API token (`Zone → DNS → Edit`)
   used by the native Cloudflare Dynamic DNS entries
+- `TF_VAR_kids_wifi_passphrase` — WPA2 passphrase for the `Holton-Kids` SSID
 
 The S3 state-backend keys come from `terraform/shared/state.secret.yaml`.
 

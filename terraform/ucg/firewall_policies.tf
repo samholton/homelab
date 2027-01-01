@@ -1019,3 +1019,288 @@ resource "unifi_firewall_policy" "block_guest_to_ipcam_internal_to_internal" {
 
   depends_on = [unifi_firewall_policy.block_guest_to_not_internal_to_internal]
 }
+
+# ---------------------------------------------------------------------------
+# Kids zone: internet + Traefik gateways + Cast + printer + DNS only.
+# A custom UniFi zone blocks Internal <-> Kids and Kids -> Kids by default;
+# the explicit blocks below mirror the Guest isolation rules and keep the
+# intent visible in Terraform.
+# ---------------------------------------------------------------------------
+
+resource "unifi_firewall_policy" "allow_kids_to_k8s_gateways_kids_to_external" {
+  name        = "Allow Kids to K8S Gateways"
+  description = "Kids devices may reach the Traefik gateways ${local.k8s.external_ingress}/${local.k8s.internal_ingress} on HTTP/HTTPS (80,443) only."
+  action      = "ALLOW"
+  protocol    = "tcp_udp"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = unifi_firewall_zone.kids.id
+    matching_target = "ANY"
+  }
+
+  destination = {
+    zone_id            = unifi_firewall_zone.external.id
+    matching_target    = "IP"
+    ips                = [local.k8s.external_ingress, local.k8s.internal_ingress]
+    port_matching_type = "SPECIFIC"
+    port               = "80,443"
+  }
+}
+
+resource "unifi_firewall_policy" "block_kids_to_k8s_network_kids_to_external" {
+  name        = "Block Kids to K8S Network"
+  description = "Kids devices are blocked from all K8S VIPs except the gateway allow above (blocks MQTT ${local.k8s.mqtt_broker}, control plane ${local.k8s.control_plane}, future VIPs)."
+  action      = "BLOCK"
+  protocol    = "all"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = unifi_firewall_zone.kids.id
+    matching_target = "ANY"
+  }
+
+  destination = {
+    zone_id         = unifi_firewall_zone.external.id
+    matching_target = "IP"
+    ip_group_id     = unifi_firewall_group.this["k8s_network"].id
+  }
+
+  depends_on = [unifi_firewall_policy.allow_kids_to_k8s_gateways_kids_to_external]
+}
+
+resource "unifi_firewall_policy" "allow_kids_to_internet_kids_to_external" {
+  name        = "Allow Kids to Internet"
+  description = "Kids devices may reach the internet; K8S VIPs were handled by the specific allow/block rules above."
+  action      = "ALLOW"
+  protocol    = "all"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = unifi_firewall_zone.kids.id
+    matching_target = "ANY"
+  }
+
+  destination = {
+    zone_id         = unifi_firewall_zone.external.id
+    matching_target = "ANY"
+  }
+
+  depends_on = [unifi_firewall_policy.block_kids_to_k8s_network_kids_to_external]
+}
+
+resource "unifi_firewall_policy" "allow_kids_dns_to_gateway_kids_to_internal" {
+  name        = "Allow Kids DNS to Gateway"
+  description = "Kids devices may send DNS queries to the UCG gateway address ${local.lan_hosts.gateway} (port 53)."
+  action      = "ALLOW"
+  protocol    = "tcp_udp"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = unifi_firewall_zone.kids.id
+    matching_target = "NETWORK"
+    network_ids     = [unifi_network.kids.id]
+  }
+
+  destination = {
+    zone_id            = unifi_firewall_zone.internal.id
+    matching_target    = "IP"
+    ip_group_id        = unifi_firewall_group.this["gateway"].id
+    port_matching_type = "SPECIFIC"
+    port               = "53"
+  }
+}
+
+resource "unifi_firewall_policy" "allow_kids_to_printer_kids_to_internal" {
+  name        = "Allow Kids to Printer"
+  description = "Kids devices may reach the Brother printer ${local.lan_hosts.printer}."
+  action      = "ALLOW"
+  protocol    = "all"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = unifi_firewall_zone.kids.id
+    matching_target = "NETWORK"
+    network_ids     = [unifi_network.kids.id]
+  }
+
+  destination = {
+    zone_id         = unifi_firewall_zone.internal.id
+    matching_target = "IP"
+    ip_group_id     = unifi_firewall_group.this["printers"].id
+  }
+
+  depends_on = [unifi_firewall_policy.allow_kids_dns_to_gateway_kids_to_internal]
+}
+
+resource "unifi_firewall_policy" "allow_kids_to_iot_cast_tcp_kids_to_internal" {
+  name        = "Allow Kids to IoT Cast (TCP)"
+  description = "Kids devices may control/cast to IoT Google Cast devices (TCP 8008,8009,8443)."
+  action      = "ALLOW"
+  protocol    = "tcp"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = unifi_firewall_zone.kids.id
+    matching_target = "NETWORK"
+    network_ids     = [unifi_network.kids.id]
+  }
+
+  destination = {
+    zone_id            = unifi_firewall_zone.internal.id
+    matching_target    = "NETWORK"
+    network_ids        = [unifi_network.iot.id]
+    port_matching_type = "SPECIFIC"
+    port               = "8008,8009,8443"
+  }
+
+  depends_on = [unifi_firewall_policy.allow_kids_to_printer_kids_to_internal]
+}
+
+resource "unifi_firewall_policy" "allow_kids_to_iot_cast_udp_kids_to_internal" {
+  name        = "Allow Kids to IoT Cast (UDP)"
+  description = "Kids devices may cast media and use mDNS to IoT devices (UDP 5353,32768-60999)."
+  action      = "ALLOW"
+  protocol    = "udp"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = unifi_firewall_zone.kids.id
+    matching_target = "NETWORK"
+    network_ids     = [unifi_network.kids.id]
+  }
+
+  destination = {
+    zone_id            = unifi_firewall_zone.internal.id
+    matching_target    = "NETWORK"
+    network_ids        = [unifi_network.iot.id]
+    port_matching_type = "SPECIFIC"
+    port               = "5353,32768-60999"
+  }
+
+  depends_on = [unifi_firewall_policy.allow_kids_to_iot_cast_tcp_kids_to_internal]
+}
+
+resource "unifi_firewall_policy" "block_kids_to_iot_kids_to_internal" {
+  name        = "Block Kids to IoT"
+  description = "Kids devices are blocked from IoT except the Cast ports allowed above."
+  action      = "BLOCK"
+  protocol    = "all"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = unifi_firewall_zone.kids.id
+    matching_target = "NETWORK"
+    network_ids     = [unifi_network.kids.id]
+  }
+
+  destination = {
+    zone_id         = unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [unifi_network.iot.id]
+  }
+
+  depends_on = [unifi_firewall_policy.allow_kids_to_iot_cast_udp_kids_to_internal]
+}
+
+resource "unifi_firewall_policy" "block_kids_to_lan_kids_to_internal" {
+  name        = "Block Kids to LAN"
+  description = "Kids devices are blocked from the trusted LAN (workstations, Proxmox, K8s nodes, NAS, management) except the Kids->Printer allow above."
+  action      = "BLOCK"
+  protocol    = "all"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = unifi_firewall_zone.kids.id
+    matching_target = "NETWORK"
+    network_ids     = [unifi_network.kids.id]
+  }
+
+  destination = {
+    zone_id         = unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [unifi_network.lan.id]
+  }
+
+  depends_on = [unifi_firewall_policy.block_kids_to_iot_kids_to_internal]
+}
+
+resource "unifi_firewall_policy" "block_kids_to_not_kids_to_internal" {
+  name        = "Block Kids to NoT"
+  description = "Kids devices are blocked from the local-only (NoT) network."
+  action      = "BLOCK"
+  protocol    = "all"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = unifi_firewall_zone.kids.id
+    matching_target = "NETWORK"
+    network_ids     = [unifi_network.kids.id]
+  }
+
+  destination = {
+    zone_id         = unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [unifi_network.not_network.id]
+  }
+
+  depends_on = [unifi_firewall_policy.block_kids_to_lan_kids_to_internal]
+}
+
+resource "unifi_firewall_policy" "block_kids_to_ipcam_kids_to_internal" {
+  name        = "Block Kids to IPCAM"
+  description = "Kids devices are blocked from the camera (IPCAM) network."
+  action      = "BLOCK"
+  protocol    = "all"
+  enabled     = true
+  ip_version  = "IPV4"
+
+  source = {
+    zone_id         = unifi_firewall_zone.kids.id
+    matching_target = "NETWORK"
+    network_ids     = [unifi_network.kids.id]
+  }
+
+  destination = {
+    zone_id         = unifi_firewall_zone.internal.id
+    matching_target = "NETWORK"
+    network_ids     = [unifi_network.ipcam.id]
+  }
+
+  depends_on = [unifi_firewall_policy.block_kids_to_not_kids_to_internal]
+}
+
+# Internal -> Kids return traffic. UniFi's predefined Internal -> Kids policy
+# is Block All with no matching return rule (unlike External -> Kids, which has
+# "Allow Return Traffic"). Without this, replies from Internal hosts (IoT Cast,
+# printer, DNS gateway, and BGP-routed K8S gateways via the LAN interface) are
+# dropped, so the Kids-initiated connections never complete.
+resource "unifi_firewall_policy" "allow_return_traffic_internal_to_kids" {
+  name                  = "Allow Return Traffic to Kids"
+  description           = "Allow established/related return traffic from Internal hosts to Kids (replies to Kids-initiated Cast, printer, DNS and gateway connections)."
+  action                = "ALLOW"
+  protocol              = "all"
+  connection_state_type = "RESPOND_ONLY"
+  enabled               = true
+  ip_version            = "IPV4"
+
+  source = {
+    zone_id         = unifi_firewall_zone.internal.id
+    matching_target = "ANY"
+  }
+
+  destination = {
+    zone_id         = unifi_firewall_zone.kids.id
+    matching_target = "ANY"
+  }
+}

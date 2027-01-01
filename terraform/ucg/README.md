@@ -4,10 +4,10 @@ Manages the UCG-Fiber's UniFi Network configuration for the default site:
 
 - `firewall_policies.tf` — zone-based firewall policies (`unifi_firewall_policy`)
 - `firewall_groups.tf` — address/port groups (`unifi_firewall_group`)
-- `firewall_zones.tf` — zone-based firewall zones (`unifi_firewall_zone`)
-- `networks.tf` — internal LAN/VLAN networks (`unifi_network`: LAN, Guest, IoT, IPCAM, NoT)
+- `firewall_zones.tf` — zone-based firewall zones (`unifi_firewall_zone`: Internal, External, Gateway, Vpn, Hotspot, Dmz, Kids)
+- `networks.tf` — internal LAN/VLAN networks (`unifi_network`: LAN, Guest, IoT, IPCAM, NoT, Kids)
 - `wan.tf` — WAN uplinks (`unifi_wan`: Internet 1, Internet 2)
-- `wlan.tf` — wireless SSIDs (`unifi_wlan`: Holton, Holton-Guest, Holton-IoT, Holton-NoT)
+- `wlan.tf` — wireless SSIDs (`unifi_wlan`: Holton, Holton-Guest, Holton-Kids, Holton-IoT, Holton-NoT)
 - `dns_records.tf` — static local DNS records (`unifi_dns_record`)
 - `nat_rules.tf` — V2 NAT / port-forward rules (`unifi_nat`)
 - `static_routes.tf` — static routes (`unifi_static_route`)
@@ -67,6 +67,8 @@ firewall policies through the local API returns `403 Forbidden` for limited role
    - `TF_VAR_cloudflare_ddns_token` — Cloudflare API token with
      `Zone → DNS → Edit` for the DDNS zones; add hostname → zone entries to
      `local.cloudflare_ddns_records` in `locals.tf`
+   - `TF_VAR_kids_wifi_passphrase` — WPA2 passphrase for the `Holton-Kids`
+     SSID (write-only, not stored in state)
 
    The S3 state-backend credentials (`AWS_ACCESS_KEY_ID` /
    `AWS_SECRET_ACCESS_KEY`) are shared with the other stacks in

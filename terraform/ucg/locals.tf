@@ -20,6 +20,12 @@ locals {
 
   openvpn_network = "10.8.0.0/16"
 
+  kids_network = {
+    subnet     = "192.168.7.1/24"
+    dhcp_start = "192.168.7.50"
+    dhcp_stop  = "192.168.7.254"
+  }
+
   # Cloudflare Dynamic DNS: full hostname => Cloudflare zone name.
   cloudflare_ddns_records = {
     "samholton.com"        = "samholton.com"
