@@ -63,6 +63,11 @@ locals {
       record_type = "A"
       value       = local.k8s.internal_ingress
     }
+    bazarr_samholton_com = {
+      name        = "bazarr.samholton.com"
+      record_type = "A"
+      value       = local.k8s.internal_ingress
+    }
     grafana_samholton_com = {
       name        = "grafana.samholton.com"
       record_type = "A"
